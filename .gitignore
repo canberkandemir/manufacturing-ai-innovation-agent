@@ -17,6 +17,7 @@ data/processed/*
 data/models/*
 reports/*.json
 !reports/analytics_summary.json
+!reports/improvement_ideas.json
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 !data/models/.gitkeep

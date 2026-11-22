@@ -1,0 +1,2166 @@
+{
+  "methodology": {
+    "mode": "offline_deterministic",
+    "observation_hypothesis_separation": true,
+    "financial_roi_calculated": false,
+    "autonomous_process_changes": false
+  },
+  "idea_count": 11,
+  "ideas": [
+    {
+      "idea_id": "unplanned-manual-brick-handling",
+      "title": "Investigate recurring unplanned downtime: MANUAL BRICK HANDLING",
+      "problem_or_observed_opportunity": {
+        "statement": "Investigate recurring unplanned downtime: MANUAL BRICK HANDLING",
+        "statement_type": "verified_observation"
+      },
+      "supporting_numerical_evidence": [
+        {
+          "metric": "event_count",
+          "value": 214,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "duration_minutes",
+          "value": 2522.9,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "share_of_unplanned_duration_percent",
+          "value": 24.47943956065281,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "share_of_unplanned_events_percent",
+          "value": 25.65947242206235,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "average_event_minutes",
+          "value": 11.789252336448598,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "maximum_event_minutes",
+          "value": 51.8,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        }
+      ],
+      "source_references": {
+        "analytics": [
+          "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "analyze_downtime(group_by='stop_location', stop_reason='MANUAL BRICK HANDLING', stop_type='Unplanned')"
+        ],
+        "sample_downtime_event_ids": [
+          386,
+          378,
+          9,
+          338,
+          15
+        ]
+      },
+      "improvement_hypothesis": {
+        "statement": "Specific product, breakage, handling-point, or work-method conditions may contribute to recurring manual brick handling stops.",
+        "statement_type": "hypothesis"
+      },
+      "suggested_operational_intervention": {
+        "statement": "Observe and code handling events by product and handling point, then pilot one ergonomically and safety-reviewed handling standard or fixture for the verified dominant condition.",
+        "statement_type": "hypothesis_requiring_validation"
+      },
+      "expected_mechanism": {
+        "statement": "A verified handling control could reduce the frequency or duration of the selected stop reason.",
+        "statement_type": "hypothesis"
+      },
+      "additional_data_required": [
+        "Contemporaneous product and operating-condition context",
+        "Consistent event cause coding and intervention exposure",
+        "Safety, quality, and production outcomes during validation"
+      ],
+      "potential_risks_and_limitations": [
+        "The observed association does not establish root cause.",
+        "A change could shift losses to quality, safety, or another process stage.",
+        "Product mix, schedule, staffing, maintenance, and calendar effects may confound comparisons."
+      ],
+      "proposed_validation_method": "Use a pre-specified baseline and a controlled or matched comparison where feasible; monitor downtime, quality, throughput, and safety together.",
+      "confidence": "moderate",
+      "evidence_limitations": "Cause and intervention effectiveness are not established by the available observations.",
+      "scenario_analysis": {
+        "scenario_type": "hypothetical_downtime_reduction",
+        "stop_reason": "MANUAL BRICK HANDLING",
+        "stop_type": "Unplanned",
+        "baseline_event_count": 214,
+        "baseline_duration_minutes": 2522.9,
+        "scenarios": [
+          {
+            "reduction_percent": 5.0,
+            "theoretical_minutes_saved": 126.145,
+            "remaining_minutes": 2396.755,
+            "label": "hypothetical arithmetic scenario, not a prediction"
+          },
+          {
+            "reduction_percent": 10.0,
+            "theoretical_minutes_saved": 252.29,
+            "remaining_minutes": 2270.61,
+            "label": "hypothetical arithmetic scenario, not a prediction"
+          },
+          {
+            "reduction_percent": 20.0,
+            "theoretical_minutes_saved": 504.58,
+            "remaining_minutes": 2018.3200000000002,
+            "label": "hypothetical arithmetic scenario, not a prediction"
+          }
+        ],
+        "assumptions": [
+          "The selected historical event set is the arithmetic baseline.",
+          "Only duration minutes are varied; event mix and operating conditions are held constant.",
+          "No conversion to OEE, production quantity, financial value, or forecast probability is made."
+        ]
+      },
+      "ranking_components": {
+        "magnitude": 100.0,
+        "frequency": 100.0,
+        "evidence_strength": 95.0,
+        "potential_operational_impact": 100.0,
+        "data_availability": 90.0,
+        "validation_feasibility": 85.0,
+        "implementation_certainty": 65.0,
+        "implementation_uncertainty": 35.0
+      },
+      "requires_further_investigation": true,
+      "autonomous_action_permitted": false,
+      "priority_score": 92.5,
+      "ranking_weights": {
+        "magnitude": 0.2,
+        "frequency": 0.15,
+        "evidence_strength": 0.15,
+        "potential_operational_impact": 0.15,
+        "data_availability": 0.1,
+        "implementation_certainty": 0.1,
+        "validation_feasibility": 0.15
+      },
+      "priority_interpretation": "relative evidence-based investigation priority, not expected ROI",
+      "priority_rank": 1
+    },
+    {
+      "idea_id": "unplanned-automation-failure",
+      "title": "Investigate recurring unplanned downtime: AUTOMATION FAILURE",
+      "problem_or_observed_opportunity": {
+        "statement": "Investigate recurring unplanned downtime: AUTOMATION FAILURE",
+        "statement_type": "verified_observation"
+      },
+      "supporting_numerical_evidence": [
+        {
+          "metric": "event_count",
+          "value": 155,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "duration_minutes",
+          "value": 2196.1,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "share_of_unplanned_duration_percent",
+          "value": 21.30853272787254,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "share_of_unplanned_events_percent",
+          "value": 18.585131894484412,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "average_event_minutes",
+          "value": 14.168387096774193,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "maximum_event_minutes",
+          "value": 185.8,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        }
+      ],
+      "source_references": {
+        "analytics": [
+          "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "analyze_downtime(group_by='stop_location', stop_reason='AUTOMATION FAILURE', stop_type='Unplanned')"
+        ],
+        "sample_downtime_event_ids": [
+          80,
+          946,
+          204,
+          748,
+          539
+        ]
+      },
+      "improvement_hypothesis": {
+        "statement": "One or more repeatable operating conditions may contribute to recurring automation failure events.",
+        "statement_type": "hypothesis"
+      },
+      "suggested_operational_intervention": {
+        "statement": "Stratify AUTOMATION FAILURE events by location, product, duration, and observed condition; verify the dominant mode before piloting a targeted standard, inspection, or response change.",
+        "statement_type": "hypothesis_requiring_validation"
+      },
+      "expected_mechanism": {
+        "statement": "Targeting a verified recurring mode could reduce event frequency or recovery time.",
+        "statement_type": "hypothesis"
+      },
+      "additional_data_required": [
+        "Contemporaneous product and operating-condition context",
+        "Consistent event cause coding and intervention exposure",
+        "Safety, quality, and production outcomes during validation"
+      ],
+      "potential_risks_and_limitations": [
+        "The observed association does not establish root cause.",
+        "A change could shift losses to quality, safety, or another process stage.",
+        "Product mix, schedule, staffing, maintenance, and calendar effects may confound comparisons."
+      ],
+      "proposed_validation_method": "Use a pre-specified baseline and a controlled or matched comparison where feasible; monitor downtime, quality, throughput, and safety together.",
+      "confidence": "moderate",
+      "evidence_limitations": "Cause and intervention effectiveness are not established by the available observations.",
+      "scenario_analysis": {
+        "scenario_type": "hypothetical_downtime_reduction",
+        "stop_reason": "AUTOMATION FAILURE",
+        "stop_type": "Unplanned",
+        "baseline_event_count": 155,
+        "baseline_duration_minutes": 2196.1,
+        "scenarios": [
+          {
+            "reduction_percent": 5.0,
+            "theoretical_minutes_saved": 109.805,
+            "remaining_minutes": 2086.2949999999996,
+            "label": "hypothetical arithmetic scenario, not a prediction"
+          },
+          {
+            "reduction_percent": 10.0,
+            "theoretical_minutes_saved": 219.61,
+            "remaining_minutes": 1976.49,
+            "label": "hypothetical arithmetic scenario, not a prediction"
+          },
+          {
+            "reduction_percent": 20.0,
+            "theoretical_minutes_saved": 439.22,
+            "remaining_minutes": 1756.88,
+            "label": "hypothetical arithmetic scenario, not a prediction"
+          }
+        ],
+        "assumptions": [
+          "The selected historical event set is the arithmetic baseline.",
+          "Only duration minutes are varied; event mix and operating conditions are held constant.",
+          "No conversion to OEE, production quantity, financial value, or forecast probability is made."
+        ]
+      },
+      "ranking_components": {
+        "magnitude": 87.04665266161956,
+        "frequency": 72.42990654205607,
+        "evidence_strength": 95.0,
+        "potential_operational_impact": 87.04665266161956,
+        "data_availability": 90.0,
+        "validation_feasibility": 85.0,
+        "implementation_certainty": 65.0,
+        "implementation_uncertainty": 35.0
+      },
+      "requires_further_investigation": true,
+      "autonomous_action_permitted": false,
+      "priority_score": 83.83081441287526,
+      "ranking_weights": {
+        "magnitude": 0.2,
+        "frequency": 0.15,
+        "evidence_strength": 0.15,
+        "potential_operational_impact": 0.15,
+        "data_availability": 0.1,
+        "implementation_certainty": 0.1,
+        "validation_feasibility": 0.15
+      },
+      "priority_interpretation": "relative evidence-based investigation priority, not expected ROI",
+      "priority_rank": 2
+    },
+    {
+      "idea_id": "unplanned-mechanical-failure",
+      "title": "Investigate recurring unplanned downtime: MECHANICAL FAILURE",
+      "problem_or_observed_opportunity": {
+        "statement": "Investigate recurring unplanned downtime: MECHANICAL FAILURE",
+        "statement_type": "verified_observation"
+      },
+      "supporting_numerical_evidence": [
+        {
+          "metric": "event_count",
+          "value": 124,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "duration_minutes",
+          "value": 2269.0,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "share_of_unplanned_duration_percent",
+          "value": 22.015873939958468,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "share_of_unplanned_events_percent",
+          "value": 14.86810551558753,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "average_event_minutes",
+          "value": 18.298387096774192,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "maximum_event_minutes",
+          "value": 276.8,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        }
+      ],
+      "source_references": {
+        "analytics": [
+          "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "analyze_downtime(group_by='stop_location', stop_reason='MECHANICAL FAILURE', stop_type='Unplanned')"
+        ],
+        "sample_downtime_event_ids": [
+          159,
+          1138,
+          140,
+          814,
+          59
+        ]
+      },
+      "improvement_hypothesis": {
+        "statement": "One or more repeatable operating conditions may contribute to recurring mechanical failure events.",
+        "statement_type": "hypothesis"
+      },
+      "suggested_operational_intervention": {
+        "statement": "Stratify MECHANICAL FAILURE events by location, product, duration, and observed condition; verify the dominant mode before piloting a targeted standard, inspection, or response change.",
+        "statement_type": "hypothesis_requiring_validation"
+      },
+      "expected_mechanism": {
+        "statement": "Targeting a verified recurring mode could reduce event frequency or recovery time.",
+        "statement_type": "hypothesis"
+      },
+      "additional_data_required": [
+        "Contemporaneous product and operating-condition context",
+        "Consistent event cause coding and intervention exposure",
+        "Safety, quality, and production outcomes during validation"
+      ],
+      "potential_risks_and_limitations": [
+        "The observed association does not establish root cause.",
+        "A change could shift losses to quality, safety, or another process stage.",
+        "Product mix, schedule, staffing, maintenance, and calendar effects may confound comparisons."
+      ],
+      "proposed_validation_method": "Use a pre-specified baseline and a controlled or matched comparison where feasible; monitor downtime, quality, throughput, and safety together.",
+      "confidence": "moderate",
+      "evidence_limitations": "Cause and intervention effectiveness are not established by the available observations.",
+      "scenario_analysis": {
+        "scenario_type": "hypothetical_downtime_reduction",
+        "stop_reason": "MECHANICAL FAILURE",
+        "stop_type": "Unplanned",
+        "baseline_event_count": 124,
+        "baseline_duration_minutes": 2269.0,
+        "scenarios": [
+          {
+            "reduction_percent": 5.0,
+            "theoretical_minutes_saved": 113.45,
+            "remaining_minutes": 2155.5499999999997,
+            "label": "hypothetical arithmetic scenario, not a prediction"
+          },
+          {
+            "reduction_percent": 10.0,
+            "theoretical_minutes_saved": 226.9,
+            "remaining_minutes": 2042.1000000000001,
+            "label": "hypothetical arithmetic scenario, not a prediction"
+          },
+          {
+            "reduction_percent": 20.0,
+            "theoretical_minutes_saved": 453.8,
+            "remaining_minutes": 1815.2,
+            "label": "hypothetical arithmetic scenario, not a prediction"
+          }
+        ],
+        "assumptions": [
+          "The selected historical event set is the arithmetic baseline.",
+          "Only duration minutes are varied; event mix and operating conditions are held constant.",
+          "No conversion to OEE, production quantity, financial value, or forecast probability is made."
+        ]
+      },
+      "ranking_components": {
+        "magnitude": 89.93618454952633,
+        "frequency": 57.943925233644855,
+        "evidence_strength": 95.0,
+        "potential_operational_impact": 89.93618454952633,
+        "data_availability": 90.0,
+        "validation_feasibility": 85.0,
+        "implementation_certainty": 65.0,
+        "implementation_uncertainty": 35.0
+      },
+      "requires_further_investigation": true,
+      "autonomous_action_permitted": false,
+      "priority_score": 82.66925337738094,
+      "ranking_weights": {
+        "magnitude": 0.2,
+        "frequency": 0.15,
+        "evidence_strength": 0.15,
+        "potential_operational_impact": 0.15,
+        "data_availability": 0.1,
+        "implementation_certainty": 0.1,
+        "validation_feasibility": 0.15
+      },
+      "priority_interpretation": "relative evidence-based investigation priority, not expected ROI",
+      "priority_rank": 3
+    },
+    {
+      "idea_id": "consensus-anomalous-shifts",
+      "title": "Investigate shifts flagged by both anomaly methods",
+      "problem_or_observed_opportunity": {
+        "statement": "Investigate shifts flagged by both anomaly methods",
+        "statement_type": "verified_observation"
+      },
+      "supporting_numerical_evidence": [
+        {
+          "metric": "consensus_anomaly_count",
+          "value": 9,
+          "source": "run_anomaly_detection(contamination=0.08, mad_threshold=3.5, random_seed=42)",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "statistical_anomaly_count",
+          "value": 28,
+          "source": "run_anomaly_detection(contamination=0.08, mad_threshold=3.5, random_seed=42)",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "isolation_forest_anomaly_count",
+          "value": 9,
+          "source": "run_anomaly_detection(contamination=0.08, mad_threshold=3.5, random_seed=42)",
+          "statement_type": "verified_observation"
+        }
+      ],
+      "source_references": {
+        "analytics": [
+          "run_anomaly_detection(contamination=0.08, mad_threshold=3.5, random_seed=42)"
+        ],
+        "oee_shift_ids": [
+          90,
+          17,
+          105,
+          62,
+          22,
+          25,
+          20,
+          103,
+          26
+        ],
+        "shift_dates": [
+          "2026-03-11",
+          "2025-10-15",
+          "2026-04-03",
+          "2025-12-18",
+          "2025-10-22",
+          "2025-10-27",
+          "2025-10-20",
+          "2026-03-31",
+          "2025-10-29"
+        ]
+      },
+      "improvement_hypothesis": {
+        "statement": "The consensus-anomalous shifts may share operating conditions that are not represented in the current aggregate features.",
+        "statement_type": "hypothesis"
+      },
+      "suggested_operational_intervention": {
+        "statement": "Perform a structured shift review using logs, product context, staffing, material, and maintenance records before proposing any process change.",
+        "statement_type": "hypothesis_requiring_validation"
+      },
+      "expected_mechanism": {
+        "statement": "Additional context can distinguish exceptional but valid operation from a repeatable improvement opportunity.",
+        "statement_type": "hypothesis"
+      },
+      "additional_data_required": [
+        "Contemporaneous product and operating-condition context",
+        "Consistent event cause coding and intervention exposure",
+        "Safety, quality, and production outcomes during validation"
+      ],
+      "potential_risks_and_limitations": [
+        "The observed association does not establish root cause.",
+        "A change could shift losses to quality, safety, or another process stage.",
+        "Product mix, schedule, staffing, maintenance, and calendar effects may confound comparisons."
+      ],
+      "proposed_validation_method": "Use a pre-specified baseline and a controlled or matched comparison where feasible; monitor downtime, quality, throughput, and safety together.",
+      "confidence": "low-to-moderate",
+      "evidence_limitations": "Consensus flags are higher-priority investigation signals, not confirmed failures.",
+      "scenario_analysis": null,
+      "ranking_components": {
+        "magnitude": 100.0,
+        "frequency": 35.0,
+        "evidence_strength": 90.0,
+        "potential_operational_impact": 100.0,
+        "data_availability": 65.0,
+        "validation_feasibility": 70.0,
+        "implementation_certainty": 40.0,
+        "implementation_uncertainty": 60.0
+      },
+      "requires_further_investigation": true,
+      "autonomous_action_permitted": false,
+      "priority_score": 74.75,
+      "ranking_weights": {
+        "magnitude": 0.2,
+        "frequency": 0.15,
+        "evidence_strength": 0.15,
+        "potential_operational_impact": 0.15,
+        "data_availability": 0.1,
+        "implementation_certainty": 0.1,
+        "validation_feasibility": 0.15
+      },
+      "priority_interpretation": "relative evidence-based investigation priority, not expected ROI",
+      "priority_rank": 4
+    },
+    {
+      "idea_id": "planned-no-production-schedule",
+      "title": "Review planned time with no production schedule",
+      "problem_or_observed_opportunity": {
+        "statement": "Review planned time with no production schedule",
+        "statement_type": "verified_observation"
+      },
+      "supporting_numerical_evidence": [
+        {
+          "metric": "event_count",
+          "value": 57,
+          "source": "analyze_downtime(stop_reason='NO PRODUCTION SCHEDULE')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "duration_minutes",
+          "value": 4180.7,
+          "source": "analyze_downtime(stop_reason='NO PRODUCTION SCHEDULE')",
+          "statement_type": "verified_observation"
+        }
+      ],
+      "source_references": {
+        "analytics": [
+          "analyze_downtime(stop_reason='NO PRODUCTION SCHEDULE')"
+        ],
+        "sample_downtime_event_ids": []
+      },
+      "improvement_hypothesis": {
+        "statement": "Some planned no-schedule intervals may be reducible through planning or demand coordination, subject to production requirements.",
+        "statement_type": "hypothesis"
+      },
+      "suggested_operational_intervention": {
+        "statement": "Review the planned schedule, demand constraints, and staffing assumptions for the longest intervals before considering a scheduling pilot.",
+        "statement_type": "hypothesis_requiring_validation"
+      },
+      "expected_mechanism": {
+        "statement": "Better coordination could convert avoidable planned idle intervals into scheduled production time where demand and constraints permit.",
+        "statement_type": "hypothesis"
+      },
+      "additional_data_required": [
+        "Contemporaneous product and operating-condition context",
+        "Consistent event cause coding and intervention exposure",
+        "Safety, quality, and production outcomes during validation"
+      ],
+      "potential_risks_and_limitations": [
+        "The observed association does not establish root cause.",
+        "A change could shift losses to quality, safety, or another process stage.",
+        "Product mix, schedule, staffing, maintenance, and calendar effects may confound comparisons."
+      ],
+      "proposed_validation_method": "Use a pre-specified baseline and a controlled or matched comparison where feasible; monitor downtime, quality, throughput, and safety together.",
+      "confidence": "low-to-moderate",
+      "evidence_limitations": "This is planned scheduling time, not an equipment failure and not included in OEE.",
+      "scenario_analysis": {
+        "scenario_type": "hypothetical_downtime_reduction",
+        "stop_reason": "NO PRODUCTION SCHEDULE",
+        "stop_type": "Planned - Not included in OEE",
+        "baseline_event_count": 57,
+        "baseline_duration_minutes": 4180.7,
+        "scenarios": [
+          {
+            "reduction_percent": 5.0,
+            "theoretical_minutes_saved": 209.035,
+            "remaining_minutes": 3971.6649999999995,
+            "label": "hypothetical arithmetic scenario, not a prediction"
+          },
+          {
+            "reduction_percent": 10.0,
+            "theoretical_minutes_saved": 418.07,
+            "remaining_minutes": 3762.63,
+            "label": "hypothetical arithmetic scenario, not a prediction"
+          },
+          {
+            "reduction_percent": 20.0,
+            "theoretical_minutes_saved": 836.14,
+            "remaining_minutes": 3344.56,
+            "label": "hypothetical arithmetic scenario, not a prediction"
+          }
+        ],
+        "assumptions": [
+          "The selected historical event set is the arithmetic baseline.",
+          "Only duration minutes are varied; event mix and operating conditions are held constant.",
+          "No conversion to OEE, production quantity, financial value, or forecast probability is made."
+        ]
+      },
+      "ranking_components": {
+        "magnitude": 100.0,
+        "frequency": 30.0,
+        "evidence_strength": 95.0,
+        "potential_operational_impact": 100.0,
+        "data_availability": 80.0,
+        "validation_feasibility": 55.0,
+        "implementation_certainty": 45.0,
+        "implementation_uncertainty": 55.0
+      },
+      "requires_further_investigation": true,
+      "autonomous_action_permitted": false,
+      "priority_score": 74.5,
+      "ranking_weights": {
+        "magnitude": 0.2,
+        "frequency": 0.15,
+        "evidence_strength": 0.15,
+        "potential_operational_impact": 0.15,
+        "data_availability": 0.1,
+        "implementation_certainty": 0.1,
+        "validation_feasibility": 0.15
+      },
+      "priority_interpretation": "relative evidence-based investigation priority, not expected ROI",
+      "priority_rank": 5
+    },
+    {
+      "idea_id": "unplanned-rack-starvation",
+      "title": "Investigate recurring unplanned downtime: RACK STARVATION",
+      "problem_or_observed_opportunity": {
+        "statement": "Investigate recurring unplanned downtime: RACK STARVATION",
+        "statement_type": "verified_observation"
+      },
+      "supporting_numerical_evidence": [
+        {
+          "metric": "event_count",
+          "value": 112,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "duration_minutes",
+          "value": 855.3,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "share_of_unplanned_duration_percent",
+          "value": 8.298888047971124,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "share_of_unplanned_events_percent",
+          "value": 13.42925659472422,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "average_event_minutes",
+          "value": 7.636607142857143,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "maximum_event_minutes",
+          "value": 46.0,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        }
+      ],
+      "source_references": {
+        "analytics": [
+          "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "analyze_downtime(group_by='stop_location', stop_reason='RACK STARVATION', stop_type='Unplanned')"
+        ],
+        "sample_downtime_event_ids": [
+          17,
+          816,
+          1153,
+          973,
+          996
+        ]
+      },
+      "improvement_hypothesis": {
+        "statement": "One or more repeatable operating conditions may contribute to recurring rack starvation events.",
+        "statement_type": "hypothesis"
+      },
+      "suggested_operational_intervention": {
+        "statement": "Stratify RACK STARVATION events by location, product, duration, and observed condition; verify the dominant mode before piloting a targeted standard, inspection, or response change.",
+        "statement_type": "hypothesis_requiring_validation"
+      },
+      "expected_mechanism": {
+        "statement": "Targeting a verified recurring mode could reduce event frequency or recovery time.",
+        "statement_type": "hypothesis"
+      },
+      "additional_data_required": [
+        "Contemporaneous product and operating-condition context",
+        "Consistent event cause coding and intervention exposure",
+        "Safety, quality, and production outcomes during validation"
+      ],
+      "potential_risks_and_limitations": [
+        "The observed association does not establish root cause.",
+        "A change could shift losses to quality, safety, or another process stage.",
+        "Product mix, schedule, staffing, maintenance, and calendar effects may confound comparisons."
+      ],
+      "proposed_validation_method": "Use a pre-specified baseline and a controlled or matched comparison where feasible; monitor downtime, quality, throughput, and safety together.",
+      "confidence": "moderate",
+      "evidence_limitations": "Cause and intervention effectiveness are not established by the available observations.",
+      "scenario_analysis": {
+        "scenario_type": "hypothetical_downtime_reduction",
+        "stop_reason": "RACK STARVATION",
+        "stop_type": "Unplanned",
+        "baseline_event_count": 112,
+        "baseline_duration_minutes": 855.3,
+        "scenarios": [
+          {
+            "reduction_percent": 5.0,
+            "theoretical_minutes_saved": 42.765,
+            "remaining_minutes": 812.535,
+            "label": "hypothetical arithmetic scenario, not a prediction"
+          },
+          {
+            "reduction_percent": 10.0,
+            "theoretical_minutes_saved": 85.53,
+            "remaining_minutes": 769.77,
+            "label": "hypothetical arithmetic scenario, not a prediction"
+          },
+          {
+            "reduction_percent": 20.0,
+            "theoretical_minutes_saved": 171.06,
+            "remaining_minutes": 684.24,
+            "label": "hypothetical arithmetic scenario, not a prediction"
+          }
+        ],
+        "assumptions": [
+          "The selected historical event set is the arithmetic baseline.",
+          "Only duration minutes are varied; event mix and operating conditions are held constant.",
+          "No conversion to OEE, production quantity, financial value, or forecast probability is made."
+        ]
+      },
+      "ranking_components": {
+        "magnitude": 33.90146260256054,
+        "frequency": 52.336448598130836,
+        "evidence_strength": 95.0,
+        "potential_operational_impact": 33.90146260256054,
+        "data_availability": 90.0,
+        "validation_feasibility": 85.0,
+        "implementation_certainty": 65.0,
+        "implementation_uncertainty": 35.0
+      },
+      "requires_further_investigation": true,
+      "autonomous_action_permitted": false,
+      "priority_score": 62.21597920061581,
+      "ranking_weights": {
+        "magnitude": 0.2,
+        "frequency": 0.15,
+        "evidence_strength": 0.15,
+        "potential_operational_impact": 0.15,
+        "data_availability": 0.1,
+        "implementation_certainty": 0.1,
+        "validation_feasibility": 0.15
+      },
+      "priority_interpretation": "relative evidence-based investigation priority, not expected ROI",
+      "priority_rank": 6
+    },
+    {
+      "idea_id": "unplanned-racks",
+      "title": "Investigate recurring unplanned downtime: RACKS",
+      "problem_or_observed_opportunity": {
+        "statement": "Investigate recurring unplanned downtime: RACKS",
+        "statement_type": "verified_observation"
+      },
+      "supporting_numerical_evidence": [
+        {
+          "metric": "event_count",
+          "value": 55,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "duration_minutes",
+          "value": 487.4,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "share_of_unplanned_duration_percent",
+          "value": 4.729192136772039,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "share_of_unplanned_events_percent",
+          "value": 6.594724220623502,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "average_event_minutes",
+          "value": 8.861818181818181,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "maximum_event_minutes",
+          "value": 56.5,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        }
+      ],
+      "source_references": {
+        "analytics": [
+          "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "analyze_downtime(group_by='stop_location', stop_reason='RACKS', stop_type='Unplanned')"
+        ],
+        "sample_downtime_event_ids": [
+          213,
+          1112,
+          865,
+          525,
+          600
+        ]
+      },
+      "improvement_hypothesis": {
+        "statement": "One or more repeatable operating conditions may contribute to recurring racks events.",
+        "statement_type": "hypothesis"
+      },
+      "suggested_operational_intervention": {
+        "statement": "Stratify RACKS events by location, product, duration, and observed condition; verify the dominant mode before piloting a targeted standard, inspection, or response change.",
+        "statement_type": "hypothesis_requiring_validation"
+      },
+      "expected_mechanism": {
+        "statement": "Targeting a verified recurring mode could reduce event frequency or recovery time.",
+        "statement_type": "hypothesis"
+      },
+      "additional_data_required": [
+        "Contemporaneous product and operating-condition context",
+        "Consistent event cause coding and intervention exposure",
+        "Safety, quality, and production outcomes during validation"
+      ],
+      "potential_risks_and_limitations": [
+        "The observed association does not establish root cause.",
+        "A change could shift losses to quality, safety, or another process stage.",
+        "Product mix, schedule, staffing, maintenance, and calendar effects may confound comparisons."
+      ],
+      "proposed_validation_method": "Use a pre-specified baseline and a controlled or matched comparison where feasible; monitor downtime, quality, throughput, and safety together.",
+      "confidence": "moderate",
+      "evidence_limitations": "Cause and intervention effectiveness are not established by the available observations.",
+      "scenario_analysis": {
+        "scenario_type": "hypothetical_downtime_reduction",
+        "stop_reason": "RACKS",
+        "stop_type": "Unplanned",
+        "baseline_event_count": 55,
+        "baseline_duration_minutes": 487.4,
+        "scenarios": [
+          {
+            "reduction_percent": 5.0,
+            "theoretical_minutes_saved": 24.37,
+            "remaining_minutes": 463.03,
+            "label": "hypothetical arithmetic scenario, not a prediction"
+          },
+          {
+            "reduction_percent": 10.0,
+            "theoretical_minutes_saved": 48.74,
+            "remaining_minutes": 438.65999999999997,
+            "label": "hypothetical arithmetic scenario, not a prediction"
+          },
+          {
+            "reduction_percent": 20.0,
+            "theoretical_minutes_saved": 97.48,
+            "remaining_minutes": 389.92,
+            "label": "hypothetical arithmetic scenario, not a prediction"
+          }
+        ],
+        "assumptions": [
+          "The selected historical event set is the arithmetic baseline.",
+          "Only duration minutes are varied; event mix and operating conditions are held constant.",
+          "No conversion to OEE, production quantity, financial value, or forecast probability is made."
+        ]
+      },
+      "ranking_components": {
+        "magnitude": 19.319037615442543,
+        "frequency": 25.70093457943925,
+        "evidence_strength": 95.0,
+        "potential_operational_impact": 19.319037615442543,
+        "data_availability": 90.0,
+        "validation_feasibility": 85.0,
+        "implementation_certainty": 65.0,
+        "implementation_uncertainty": 35.0
+      },
+      "requires_further_investigation": true,
+      "autonomous_action_permitted": false,
+      "priority_score": 53.11680335232078,
+      "ranking_weights": {
+        "magnitude": 0.2,
+        "frequency": 0.15,
+        "evidence_strength": 0.15,
+        "potential_operational_impact": 0.15,
+        "data_availability": 0.1,
+        "implementation_certainty": 0.1,
+        "validation_feasibility": 0.15
+      },
+      "priority_interpretation": "relative evidence-based investigation priority, not expected ROI",
+      "priority_rank": 7
+    },
+    {
+      "idea_id": "unplanned-other-failure",
+      "title": "Investigate recurring unplanned downtime: OTHER FAILURE",
+      "problem_or_observed_opportunity": {
+        "statement": "Investigate recurring unplanned downtime: OTHER FAILURE",
+        "statement_type": "verified_observation"
+      },
+      "supporting_numerical_evidence": [
+        {
+          "metric": "event_count",
+          "value": 37,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "duration_minutes",
+          "value": 353.3,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "share_of_unplanned_duration_percent",
+          "value": 3.428033610836195,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "share_of_unplanned_events_percent",
+          "value": 4.436450839328537,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "average_event_minutes",
+          "value": 9.54864864864865,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "maximum_event_minutes",
+          "value": 26.0,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        }
+      ],
+      "source_references": {
+        "analytics": [
+          "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "analyze_downtime(group_by='stop_location', stop_reason='OTHER FAILURE', stop_type='Unplanned')"
+        ],
+        "sample_downtime_event_ids": [
+          1101,
+          1006,
+          802,
+          1130,
+          40
+        ]
+      },
+      "improvement_hypothesis": {
+        "statement": "One or more repeatable operating conditions may contribute to recurring other failure events.",
+        "statement_type": "hypothesis"
+      },
+      "suggested_operational_intervention": {
+        "statement": "Stratify OTHER FAILURE events by location, product, duration, and observed condition; verify the dominant mode before piloting a targeted standard, inspection, or response change.",
+        "statement_type": "hypothesis_requiring_validation"
+      },
+      "expected_mechanism": {
+        "statement": "Targeting a verified recurring mode could reduce event frequency or recovery time.",
+        "statement_type": "hypothesis"
+      },
+      "additional_data_required": [
+        "Contemporaneous product and operating-condition context",
+        "Consistent event cause coding and intervention exposure",
+        "Safety, quality, and production outcomes during validation"
+      ],
+      "potential_risks_and_limitations": [
+        "The observed association does not establish root cause.",
+        "A change could shift losses to quality, safety, or another process stage.",
+        "Product mix, schedule, staffing, maintenance, and calendar effects may confound comparisons."
+      ],
+      "proposed_validation_method": "Use a pre-specified baseline and a controlled or matched comparison where feasible; monitor downtime, quality, throughput, and safety together.",
+      "confidence": "moderate",
+      "evidence_limitations": "Cause and intervention effectiveness are not established by the available observations.",
+      "scenario_analysis": {
+        "scenario_type": "hypothetical_downtime_reduction",
+        "stop_reason": "OTHER FAILURE",
+        "stop_type": "Unplanned",
+        "baseline_event_count": 37,
+        "baseline_duration_minutes": 353.3,
+        "scenarios": [
+          {
+            "reduction_percent": 5.0,
+            "theoretical_minutes_saved": 17.665,
+            "remaining_minutes": 335.635,
+            "label": "hypothetical arithmetic scenario, not a prediction"
+          },
+          {
+            "reduction_percent": 10.0,
+            "theoretical_minutes_saved": 35.33,
+            "remaining_minutes": 317.97,
+            "label": "hypothetical arithmetic scenario, not a prediction"
+          },
+          {
+            "reduction_percent": 20.0,
+            "theoretical_minutes_saved": 70.66,
+            "remaining_minutes": 282.64000000000004,
+            "label": "hypothetical arithmetic scenario, not a prediction"
+          }
+        ],
+        "assumptions": [
+          "The selected historical event set is the arithmetic baseline.",
+          "Only duration minutes are varied; event mix and operating conditions are held constant.",
+          "No conversion to OEE, production quantity, financial value, or forecast probability is made."
+        ]
+      },
+      "ranking_components": {
+        "magnitude": 14.003725871021445,
+        "frequency": 17.289719626168225,
+        "evidence_strength": 95.0,
+        "potential_operational_impact": 14.003725871021445,
+        "data_availability": 90.0,
+        "validation_feasibility": 85.0,
+        "implementation_certainty": 65.0,
+        "implementation_uncertainty": 35.0
+      },
+      "requires_further_investigation": true,
+      "autonomous_action_permitted": false,
+      "priority_score": 49.99476199878274,
+      "ranking_weights": {
+        "magnitude": 0.2,
+        "frequency": 0.15,
+        "evidence_strength": 0.15,
+        "potential_operational_impact": 0.15,
+        "data_availability": 0.1,
+        "implementation_certainty": 0.1,
+        "validation_feasibility": 0.15
+      },
+      "priority_interpretation": "relative evidence-based investigation priority, not expected ROI",
+      "priority_rank": 8
+    },
+    {
+      "idea_id": "unplanned-other-calibration",
+      "title": "Investigate recurring unplanned downtime: OTHER CALIBRATION",
+      "problem_or_observed_opportunity": {
+        "statement": "Investigate recurring unplanned downtime: OTHER CALIBRATION",
+        "statement_type": "verified_observation"
+      },
+      "supporting_numerical_evidence": [
+        {
+          "metric": "event_count",
+          "value": 16,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "duration_minutes",
+          "value": 408.5,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "share_of_unplanned_duration_percent",
+          "value": 3.963633540975335,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "share_of_unplanned_events_percent",
+          "value": 1.9184652278177456,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "average_event_minutes",
+          "value": 25.53125,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "maximum_event_minutes",
+          "value": 156.1,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        }
+      ],
+      "source_references": {
+        "analytics": [
+          "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "analyze_downtime(group_by='stop_location', stop_reason='OTHER CALIBRATION', stop_type='Unplanned')"
+        ],
+        "sample_downtime_event_ids": [
+          494,
+          607,
+          320,
+          52,
+          471
+        ]
+      },
+      "improvement_hypothesis": {
+        "statement": "One or more repeatable operating conditions may contribute to recurring other calibration events.",
+        "statement_type": "hypothesis"
+      },
+      "suggested_operational_intervention": {
+        "statement": "Stratify OTHER CALIBRATION events by location, product, duration, and observed condition; verify the dominant mode before piloting a targeted standard, inspection, or response change.",
+        "statement_type": "hypothesis_requiring_validation"
+      },
+      "expected_mechanism": {
+        "statement": "Targeting a verified recurring mode could reduce event frequency or recovery time.",
+        "statement_type": "hypothesis"
+      },
+      "additional_data_required": [
+        "Contemporaneous product and operating-condition context",
+        "Consistent event cause coding and intervention exposure",
+        "Safety, quality, and production outcomes during validation"
+      ],
+      "potential_risks_and_limitations": [
+        "The observed association does not establish root cause.",
+        "A change could shift losses to quality, safety, or another process stage.",
+        "Product mix, schedule, staffing, maintenance, and calendar effects may confound comparisons."
+      ],
+      "proposed_validation_method": "Use a pre-specified baseline and a controlled or matched comparison where feasible; monitor downtime, quality, throughput, and safety together.",
+      "confidence": "moderate",
+      "evidence_limitations": "Cause and intervention effectiveness are not established by the available observations.",
+      "scenario_analysis": {
+        "scenario_type": "hypothetical_downtime_reduction",
+        "stop_reason": "OTHER CALIBRATION",
+        "stop_type": "Unplanned",
+        "baseline_event_count": 16,
+        "baseline_duration_minutes": 408.5,
+        "scenarios": [
+          {
+            "reduction_percent": 5.0,
+            "theoretical_minutes_saved": 20.425,
+            "remaining_minutes": 388.075,
+            "label": "hypothetical arithmetic scenario, not a prediction"
+          },
+          {
+            "reduction_percent": 10.0,
+            "theoretical_minutes_saved": 40.85,
+            "remaining_minutes": 367.65000000000003,
+            "label": "hypothetical arithmetic scenario, not a prediction"
+          },
+          {
+            "reduction_percent": 20.0,
+            "theoretical_minutes_saved": 81.7,
+            "remaining_minutes": 326.8,
+            "label": "hypothetical arithmetic scenario, not a prediction"
+          }
+        ],
+        "assumptions": [
+          "The selected historical event set is the arithmetic baseline.",
+          "Only duration minutes are varied; event mix and operating conditions are held constant.",
+          "No conversion to OEE, production quantity, financial value, or forecast probability is made."
+        ]
+      },
+      "ranking_components": {
+        "magnitude": 16.191684172975542,
+        "frequency": 7.476635514018691,
+        "evidence_strength": 95.0,
+        "potential_operational_impact": 16.191684172975542,
+        "data_availability": 90.0,
+        "validation_feasibility": 85.0,
+        "implementation_certainty": 65.0,
+        "implementation_uncertainty": 35.0
+      },
+      "requires_further_investigation": true,
+      "autonomous_action_permitted": false,
+      "priority_score": 49.28858478764424,
+      "ranking_weights": {
+        "magnitude": 0.2,
+        "frequency": 0.15,
+        "evidence_strength": 0.15,
+        "potential_operational_impact": 0.15,
+        "data_availability": 0.1,
+        "implementation_certainty": 0.1,
+        "validation_feasibility": 0.15
+      },
+      "priority_interpretation": "relative evidence-based investigation priority, not expected ROI",
+      "priority_rank": 9
+    },
+    {
+      "idea_id": "unplanned-kiln-car-starvation",
+      "title": "Investigate recurring unplanned downtime: KILN CAR STARVATION",
+      "problem_or_observed_opportunity": {
+        "statement": "Investigate recurring unplanned downtime: KILN CAR STARVATION",
+        "statement_type": "verified_observation"
+      },
+      "supporting_numerical_evidence": [
+        {
+          "metric": "event_count",
+          "value": 21,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "duration_minutes",
+          "value": 277.5,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "share_of_unplanned_duration_percent",
+          "value": 2.6925539966233916,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "share_of_unplanned_events_percent",
+          "value": 2.5179856115107913,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "average_event_minutes",
+          "value": 13.214285714285714,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "maximum_event_minutes",
+          "value": 34.7,
+          "source": "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "statement_type": "verified_observation"
+        }
+      ],
+      "source_references": {
+        "analytics": [
+          "analyze_downtime(group_by='stop_reason', stop_type='Unplanned')",
+          "analyze_downtime(group_by='stop_location', stop_reason='KILN CAR STARVATION', stop_type='Unplanned')"
+        ],
+        "sample_downtime_event_ids": [
+          480,
+          476,
+          481,
+          1016,
+          671
+        ]
+      },
+      "improvement_hypothesis": {
+        "statement": "One or more repeatable operating conditions may contribute to recurring kiln car starvation events.",
+        "statement_type": "hypothesis"
+      },
+      "suggested_operational_intervention": {
+        "statement": "Stratify KILN CAR STARVATION events by location, product, duration, and observed condition; verify the dominant mode before piloting a targeted standard, inspection, or response change.",
+        "statement_type": "hypothesis_requiring_validation"
+      },
+      "expected_mechanism": {
+        "statement": "Targeting a verified recurring mode could reduce event frequency or recovery time.",
+        "statement_type": "hypothesis"
+      },
+      "additional_data_required": [
+        "Contemporaneous product and operating-condition context",
+        "Consistent event cause coding and intervention exposure",
+        "Safety, quality, and production outcomes during validation"
+      ],
+      "potential_risks_and_limitations": [
+        "The observed association does not establish root cause.",
+        "A change could shift losses to quality, safety, or another process stage.",
+        "Product mix, schedule, staffing, maintenance, and calendar effects may confound comparisons."
+      ],
+      "proposed_validation_method": "Use a pre-specified baseline and a controlled or matched comparison where feasible; monitor downtime, quality, throughput, and safety together.",
+      "confidence": "moderate",
+      "evidence_limitations": "Cause and intervention effectiveness are not established by the available observations.",
+      "scenario_analysis": {
+        "scenario_type": "hypothetical_downtime_reduction",
+        "stop_reason": "KILN CAR STARVATION",
+        "stop_type": "Unplanned",
+        "baseline_event_count": 21,
+        "baseline_duration_minutes": 277.5,
+        "scenarios": [
+          {
+            "reduction_percent": 5.0,
+            "theoretical_minutes_saved": 13.875,
+            "remaining_minutes": 263.625,
+            "label": "hypothetical arithmetic scenario, not a prediction"
+          },
+          {
+            "reduction_percent": 10.0,
+            "theoretical_minutes_saved": 27.75,
+            "remaining_minutes": 249.75,
+            "label": "hypothetical arithmetic scenario, not a prediction"
+          },
+          {
+            "reduction_percent": 20.0,
+            "theoretical_minutes_saved": 55.5,
+            "remaining_minutes": 222.0,
+            "label": "hypothetical arithmetic scenario, not a prediction"
+          }
+        ],
+        "assumptions": [
+          "The selected historical event set is the arithmetic baseline.",
+          "Only duration minutes are varied; event mix and operating conditions are held constant.",
+          "No conversion to OEE, production quantity, financial value, or forecast probability is made."
+        ]
+      },
+      "ranking_components": {
+        "magnitude": 10.999246898410558,
+        "frequency": 9.813084112149532,
+        "evidence_strength": 95.0,
+        "potential_operational_impact": 10.999246898410558,
+        "data_availability": 90.0,
+        "validation_feasibility": 85.0,
+        "implementation_certainty": 65.0,
+        "implementation_uncertainty": 35.0
+      },
+      "requires_further_investigation": true,
+      "autonomous_action_permitted": false,
+      "priority_score": 47.82169903126613,
+      "ranking_weights": {
+        "magnitude": 0.2,
+        "frequency": 0.15,
+        "evidence_strength": 0.15,
+        "potential_operational_impact": 0.15,
+        "data_availability": 0.1,
+        "implementation_certainty": 0.1,
+        "validation_feasibility": 0.15
+      },
+      "priority_interpretation": "relative evidence-based investigation priority, not expected ROI",
+      "priority_rank": 10
+    },
+    {
+      "idea_id": "quality-after-lss-observed-decline",
+      "title": "Investigate the lower observed after-LSS average quality",
+      "problem_or_observed_opportunity": {
+        "statement": "Investigate the lower observed after-LSS average quality",
+        "statement_type": "verified_observation"
+      },
+      "supporting_numerical_evidence": [
+        {
+          "metric": "metric",
+          "value": "average_quality",
+          "source": "compare_lss_periods()",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "before_lss",
+          "value": 0.9834790322580645,
+          "source": "compare_lss_periods()",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "after_lss",
+          "value": 0.9705006297906976,
+          "source": "compare_lss_periods()",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "absolute_difference",
+          "value": -0.012978402467366923,
+          "source": "compare_lss_periods()",
+          "statement_type": "verified_observation"
+        },
+        {
+          "metric": "relative_change_percent",
+          "value": -1.319642009811694,
+          "source": "compare_lss_periods()",
+          "statement_type": "verified_observation"
+        }
+      ],
+      "source_references": {
+        "analytics": [
+          "compare_lss_periods()"
+        ],
+        "sample_oee_shift_ids": []
+      },
+      "improvement_hypothesis": {
+        "statement": "The lower after-LSS average quality may be associated with product mix or operating conditions not represented in the current shift table.",
+        "statement_type": "hypothesis"
+      },
+      "suggested_operational_intervention": {
+        "statement": "Collect defect type, product mix, material, and process-setting data and compare like-for-like production cohorts before selecting a quality intervention.",
+        "statement_type": "hypothesis_requiring_validation"
+      },
+      "expected_mechanism": {
+        "statement": "Stratification can identify whether a repeatable and controllable condition is associated with quality loss.",
+        "statement_type": "hypothesis"
+      },
+      "additional_data_required": [
+        "Contemporaneous product and operating-condition context",
+        "Consistent event cause coding and intervention exposure",
+        "Safety, quality, and production outcomes during validation"
+      ],
+      "potential_risks_and_limitations": [
+        "The observed association does not establish root cause.",
+        "A change could shift losses to quality, safety, or another process stage.",
+        "Product mix, schedule, staffing, maintenance, and calendar effects may confound comparisons."
+      ],
+      "proposed_validation_method": "Use a pre-specified baseline and a controlled or matched comparison where feasible; monitor downtime, quality, throughput, and safety together.",
+      "confidence": "low-to-moderate",
+      "evidence_limitations": "The before/after difference is observational and does not establish an LSS effect.",
+      "scenario_analysis": null,
+      "ranking_components": {
+        "magnitude": 13.196420098116942,
+        "frequency": 45.0,
+        "evidence_strength": 75.0,
+        "potential_operational_impact": 13.196420098116942,
+        "data_availability": 55.0,
+        "validation_feasibility": 55.0,
+        "implementation_certainty": 35.0,
+        "implementation_uncertainty": 65.0
+      },
+      "requires_further_investigation": true,
+      "autonomous_action_permitted": false,
+      "priority_score": 39.86874703434093,
+      "ranking_weights": {
+        "magnitude": 0.2,
+        "frequency": 0.15,
+        "evidence_strength": 0.15,
+        "potential_operational_impact": 0.15,
+        "data_availability": 0.1,
+        "implementation_certainty": 0.1,
+        "validation_feasibility": 0.15
+      },
+      "priority_interpretation": "relative evidence-based investigation priority, not expected ROI",
+      "priority_rank": 11
+    }
+  ],
+  "validation_plans": {
+    "unplanned-manual-brick-handling": {
+      "idea_id": "unplanned-manual-brick-handling",
+      "hypothesis": {
+        "statement": "Specific product, breakage, handling-point, or work-method conditions may contribute to recurring manual brick handling stops.",
+        "statement_type": "hypothesis"
+      },
+      "required_data": [
+        "Contemporaneous product and operating-condition context",
+        "Consistent event cause coding and intervention exposure",
+        "Safety, quality, and production outcomes during validation"
+      ],
+      "baseline_kpi": {
+        "metric": "selected stop duration minutes and event count",
+        "value": {
+          "minutes": 2522.9,
+          "events": 214
+        }
+      },
+      "proposed_intervention": {
+        "statement": "Observe and code handling events by product and handling point, then pilot one ergonomically and safety-reviewed handling standard or fixture for the verified dominant condition.",
+        "statement_type": "hypothesis_requiring_validation"
+      },
+      "evaluation_metrics": [
+        "selected stop duration minutes and event count",
+        "reported line-level OEE components",
+        "good and total production quantity",
+        "quality and safety guardrails"
+      ],
+      "comparison_methodology": "Pre-register the analysis window and intervention exposure; prefer randomized, staggered, or matched concurrent comparison. If only before/after is feasible, normalize exposure and report it as observational.",
+      "potential_confounders": [
+        "product mix",
+        "production schedule",
+        "staffing",
+        "maintenance activity",
+        "material conditions",
+        "calendar effects"
+      ],
+      "success_criteria": "Before execution, manufacturing owners must set a numeric target and guardrails. Evidence should show improvement versus the pre-specified comparator without unacceptable quality or safety deterioration.",
+      "risks_and_limitations": [
+        "The observed association does not establish root cause.",
+        "A change could shift losses to quality, safety, or another process stage.",
+        "Product mix, schedule, staffing, maintenance, and calendar effects may confound comparisons."
+      ],
+      "causal_claim_policy": "Do not claim causality from an uncontrolled before/after difference.",
+      "autonomous_process_change": false
+    },
+    "unplanned-automation-failure": {
+      "idea_id": "unplanned-automation-failure",
+      "hypothesis": {
+        "statement": "One or more repeatable operating conditions may contribute to recurring automation failure events.",
+        "statement_type": "hypothesis"
+      },
+      "required_data": [
+        "Contemporaneous product and operating-condition context",
+        "Consistent event cause coding and intervention exposure",
+        "Safety, quality, and production outcomes during validation"
+      ],
+      "baseline_kpi": {
+        "metric": "selected stop duration minutes and event count",
+        "value": {
+          "minutes": 2196.1,
+          "events": 155
+        }
+      },
+      "proposed_intervention": {
+        "statement": "Stratify AUTOMATION FAILURE events by location, product, duration, and observed condition; verify the dominant mode before piloting a targeted standard, inspection, or response change.",
+        "statement_type": "hypothesis_requiring_validation"
+      },
+      "evaluation_metrics": [
+        "selected stop duration minutes and event count",
+        "reported line-level OEE components",
+        "good and total production quantity",
+        "quality and safety guardrails"
+      ],
+      "comparison_methodology": "Pre-register the analysis window and intervention exposure; prefer randomized, staggered, or matched concurrent comparison. If only before/after is feasible, normalize exposure and report it as observational.",
+      "potential_confounders": [
+        "product mix",
+        "production schedule",
+        "staffing",
+        "maintenance activity",
+        "material conditions",
+        "calendar effects"
+      ],
+      "success_criteria": "Before execution, manufacturing owners must set a numeric target and guardrails. Evidence should show improvement versus the pre-specified comparator without unacceptable quality or safety deterioration.",
+      "risks_and_limitations": [
+        "The observed association does not establish root cause.",
+        "A change could shift losses to quality, safety, or another process stage.",
+        "Product mix, schedule, staffing, maintenance, and calendar effects may confound comparisons."
+      ],
+      "causal_claim_policy": "Do not claim causality from an uncontrolled before/after difference.",
+      "autonomous_process_change": false
+    },
+    "unplanned-mechanical-failure": {
+      "idea_id": "unplanned-mechanical-failure",
+      "hypothesis": {
+        "statement": "One or more repeatable operating conditions may contribute to recurring mechanical failure events.",
+        "statement_type": "hypothesis"
+      },
+      "required_data": [
+        "Contemporaneous product and operating-condition context",
+        "Consistent event cause coding and intervention exposure",
+        "Safety, quality, and production outcomes during validation"
+      ],
+      "baseline_kpi": {
+        "metric": "selected stop duration minutes and event count",
+        "value": {
+          "minutes": 2269.0,
+          "events": 124
+        }
+      },
+      "proposed_intervention": {
+        "statement": "Stratify MECHANICAL FAILURE events by location, product, duration, and observed condition; verify the dominant mode before piloting a targeted standard, inspection, or response change.",
+        "statement_type": "hypothesis_requiring_validation"
+      },
+      "evaluation_metrics": [
+        "selected stop duration minutes and event count",
+        "reported line-level OEE components",
+        "good and total production quantity",
+        "quality and safety guardrails"
+      ],
+      "comparison_methodology": "Pre-register the analysis window and intervention exposure; prefer randomized, staggered, or matched concurrent comparison. If only before/after is feasible, normalize exposure and report it as observational.",
+      "potential_confounders": [
+        "product mix",
+        "production schedule",
+        "staffing",
+        "maintenance activity",
+        "material conditions",
+        "calendar effects"
+      ],
+      "success_criteria": "Before execution, manufacturing owners must set a numeric target and guardrails. Evidence should show improvement versus the pre-specified comparator without unacceptable quality or safety deterioration.",
+      "risks_and_limitations": [
+        "The observed association does not establish root cause.",
+        "A change could shift losses to quality, safety, or another process stage.",
+        "Product mix, schedule, staffing, maintenance, and calendar effects may confound comparisons."
+      ],
+      "causal_claim_policy": "Do not claim causality from an uncontrolled before/after difference.",
+      "autonomous_process_change": false
+    },
+    "consensus-anomalous-shifts": {
+      "idea_id": "consensus-anomalous-shifts",
+      "hypothesis": {
+        "statement": "The consensus-anomalous shifts may share operating conditions that are not represented in the current aggregate features.",
+        "statement_type": "hypothesis"
+      },
+      "required_data": [
+        "Contemporaneous product and operating-condition context",
+        "Consistent event cause coding and intervention exposure",
+        "Safety, quality, and production outcomes during validation"
+      ],
+      "baseline_kpi": {
+        "metric": "idea-specific source KPI or anomaly evidence",
+        "value": [
+          {
+            "metric": "consensus_anomaly_count",
+            "value": 9,
+            "source": "run_anomaly_detection(contamination=0.08, mad_threshold=3.5, random_seed=42)",
+            "statement_type": "verified_observation"
+          },
+          {
+            "metric": "statistical_anomaly_count",
+            "value": 28,
+            "source": "run_anomaly_detection(contamination=0.08, mad_threshold=3.5, random_seed=42)",
+            "statement_type": "verified_observation"
+          },
+          {
+            "metric": "isolation_forest_anomaly_count",
+            "value": 9,
+            "source": "run_anomaly_detection(contamination=0.08, mad_threshold=3.5, random_seed=42)",
+            "statement_type": "verified_observation"
+          }
+        ]
+      },
+      "proposed_intervention": {
+        "statement": "Perform a structured shift review using logs, product context, staffing, material, and maintenance records before proposing any process change.",
+        "statement_type": "hypothesis_requiring_validation"
+      },
+      "evaluation_metrics": [
+        "idea-specific source KPI or anomaly evidence",
+        "reported line-level OEE components",
+        "good and total production quantity",
+        "quality and safety guardrails"
+      ],
+      "comparison_methodology": "Pre-register the analysis window and intervention exposure; prefer randomized, staggered, or matched concurrent comparison. If only before/after is feasible, normalize exposure and report it as observational.",
+      "potential_confounders": [
+        "product mix",
+        "production schedule",
+        "staffing",
+        "maintenance activity",
+        "material conditions",
+        "calendar effects"
+      ],
+      "success_criteria": "Before execution, manufacturing owners must set a numeric target and guardrails. Evidence should show improvement versus the pre-specified comparator without unacceptable quality or safety deterioration.",
+      "risks_and_limitations": [
+        "The observed association does not establish root cause.",
+        "A change could shift losses to quality, safety, or another process stage.",
+        "Product mix, schedule, staffing, maintenance, and calendar effects may confound comparisons."
+      ],
+      "causal_claim_policy": "Do not claim causality from an uncontrolled before/after difference.",
+      "autonomous_process_change": false
+    },
+    "planned-no-production-schedule": {
+      "idea_id": "planned-no-production-schedule",
+      "hypothesis": {
+        "statement": "Some planned no-schedule intervals may be reducible through planning or demand coordination, subject to production requirements.",
+        "statement_type": "hypothesis"
+      },
+      "required_data": [
+        "Contemporaneous product and operating-condition context",
+        "Consistent event cause coding and intervention exposure",
+        "Safety, quality, and production outcomes during validation"
+      ],
+      "baseline_kpi": {
+        "metric": "selected stop duration minutes and event count",
+        "value": {
+          "minutes": 4180.7,
+          "events": 57
+        }
+      },
+      "proposed_intervention": {
+        "statement": "Review the planned schedule, demand constraints, and staffing assumptions for the longest intervals before considering a scheduling pilot.",
+        "statement_type": "hypothesis_requiring_validation"
+      },
+      "evaluation_metrics": [
+        "selected stop duration minutes and event count",
+        "reported line-level OEE components",
+        "good and total production quantity",
+        "quality and safety guardrails"
+      ],
+      "comparison_methodology": "Pre-register the analysis window and intervention exposure; prefer randomized, staggered, or matched concurrent comparison. If only before/after is feasible, normalize exposure and report it as observational.",
+      "potential_confounders": [
+        "product mix",
+        "production schedule",
+        "staffing",
+        "maintenance activity",
+        "material conditions",
+        "calendar effects"
+      ],
+      "success_criteria": "Before execution, manufacturing owners must set a numeric target and guardrails. Evidence should show improvement versus the pre-specified comparator without unacceptable quality or safety deterioration.",
+      "risks_and_limitations": [
+        "The observed association does not establish root cause.",
+        "A change could shift losses to quality, safety, or another process stage.",
+        "Product mix, schedule, staffing, maintenance, and calendar effects may confound comparisons."
+      ],
+      "causal_claim_policy": "Do not claim causality from an uncontrolled before/after difference.",
+      "autonomous_process_change": false
+    },
+    "unplanned-rack-starvation": {
+      "idea_id": "unplanned-rack-starvation",
+      "hypothesis": {
+        "statement": "One or more repeatable operating conditions may contribute to recurring rack starvation events.",
+        "statement_type": "hypothesis"
+      },
+      "required_data": [
+        "Contemporaneous product and operating-condition context",
+        "Consistent event cause coding and intervention exposure",
+        "Safety, quality, and production outcomes during validation"
+      ],
+      "baseline_kpi": {
+        "metric": "selected stop duration minutes and event count",
+        "value": {
+          "minutes": 855.3,
+          "events": 112
+        }
+      },
+      "proposed_intervention": {
+        "statement": "Stratify RACK STARVATION events by location, product, duration, and observed condition; verify the dominant mode before piloting a targeted standard, inspection, or response change.",
+        "statement_type": "hypothesis_requiring_validation"
+      },
+      "evaluation_metrics": [
+        "selected stop duration minutes and event count",
+        "reported line-level OEE components",
+        "good and total production quantity",
+        "quality and safety guardrails"
+      ],
+      "comparison_methodology": "Pre-register the analysis window and intervention exposure; prefer randomized, staggered, or matched concurrent comparison. If only before/after is feasible, normalize exposure and report it as observational.",
+      "potential_confounders": [
+        "product mix",
+        "production schedule",
+        "staffing",
+        "maintenance activity",
+        "material conditions",
+        "calendar effects"
+      ],
+      "success_criteria": "Before execution, manufacturing owners must set a numeric target and guardrails. Evidence should show improvement versus the pre-specified comparator without unacceptable quality or safety deterioration.",
+      "risks_and_limitations": [
+        "The observed association does not establish root cause.",
+        "A change could shift losses to quality, safety, or another process stage.",
+        "Product mix, schedule, staffing, maintenance, and calendar effects may confound comparisons."
+      ],
+      "causal_claim_policy": "Do not claim causality from an uncontrolled before/after difference.",
+      "autonomous_process_change": false
+    },
+    "unplanned-racks": {
+      "idea_id": "unplanned-racks",
+      "hypothesis": {
+        "statement": "One or more repeatable operating conditions may contribute to recurring racks events.",
+        "statement_type": "hypothesis"
+      },
+      "required_data": [
+        "Contemporaneous product and operating-condition context",
+        "Consistent event cause coding and intervention exposure",
+        "Safety, quality, and production outcomes during validation"
+      ],
+      "baseline_kpi": {
+        "metric": "selected stop duration minutes and event count",
+        "value": {
+          "minutes": 487.4,
+          "events": 55
+        }
+      },
+      "proposed_intervention": {
+        "statement": "Stratify RACKS events by location, product, duration, and observed condition; verify the dominant mode before piloting a targeted standard, inspection, or response change.",
+        "statement_type": "hypothesis_requiring_validation"
+      },
+      "evaluation_metrics": [
+        "selected stop duration minutes and event count",
+        "reported line-level OEE components",
+        "good and total production quantity",
+        "quality and safety guardrails"
+      ],
+      "comparison_methodology": "Pre-register the analysis window and intervention exposure; prefer randomized, staggered, or matched concurrent comparison. If only before/after is feasible, normalize exposure and report it as observational.",
+      "potential_confounders": [
+        "product mix",
+        "production schedule",
+        "staffing",
+        "maintenance activity",
+        "material conditions",
+        "calendar effects"
+      ],
+      "success_criteria": "Before execution, manufacturing owners must set a numeric target and guardrails. Evidence should show improvement versus the pre-specified comparator without unacceptable quality or safety deterioration.",
+      "risks_and_limitations": [
+        "The observed association does not establish root cause.",
+        "A change could shift losses to quality, safety, or another process stage.",
+        "Product mix, schedule, staffing, maintenance, and calendar effects may confound comparisons."
+      ],
+      "causal_claim_policy": "Do not claim causality from an uncontrolled before/after difference.",
+      "autonomous_process_change": false
+    },
+    "unplanned-other-failure": {
+      "idea_id": "unplanned-other-failure",
+      "hypothesis": {
+        "statement": "One or more repeatable operating conditions may contribute to recurring other failure events.",
+        "statement_type": "hypothesis"
+      },
+      "required_data": [
+        "Contemporaneous product and operating-condition context",
+        "Consistent event cause coding and intervention exposure",
+        "Safety, quality, and production outcomes during validation"
+      ],
+      "baseline_kpi": {
+        "metric": "selected stop duration minutes and event count",
+        "value": {
+          "minutes": 353.3,
+          "events": 37
+        }
+      },
+      "proposed_intervention": {
+        "statement": "Stratify OTHER FAILURE events by location, product, duration, and observed condition; verify the dominant mode before piloting a targeted standard, inspection, or response change.",
+        "statement_type": "hypothesis_requiring_validation"
+      },
+      "evaluation_metrics": [
+        "selected stop duration minutes and event count",
+        "reported line-level OEE components",
+        "good and total production quantity",
+        "quality and safety guardrails"
+      ],
+      "comparison_methodology": "Pre-register the analysis window and intervention exposure; prefer randomized, staggered, or matched concurrent comparison. If only before/after is feasible, normalize exposure and report it as observational.",
+      "potential_confounders": [
+        "product mix",
+        "production schedule",
+        "staffing",
+        "maintenance activity",
+        "material conditions",
+        "calendar effects"
+      ],
+      "success_criteria": "Before execution, manufacturing owners must set a numeric target and guardrails. Evidence should show improvement versus the pre-specified comparator without unacceptable quality or safety deterioration.",
+      "risks_and_limitations": [
+        "The observed association does not establish root cause.",
+        "A change could shift losses to quality, safety, or another process stage.",
+        "Product mix, schedule, staffing, maintenance, and calendar effects may confound comparisons."
+      ],
+      "causal_claim_policy": "Do not claim causality from an uncontrolled before/after difference.",
+      "autonomous_process_change": false
+    },
+    "unplanned-other-calibration": {
+      "idea_id": "unplanned-other-calibration",
+      "hypothesis": {
+        "statement": "One or more repeatable operating conditions may contribute to recurring other calibration events.",
+        "statement_type": "hypothesis"
+      },
+      "required_data": [
+        "Contemporaneous product and operating-condition context",
+        "Consistent event cause coding and intervention exposure",
+        "Safety, quality, and production outcomes during validation"
+      ],
+      "baseline_kpi": {
+        "metric": "selected stop duration minutes and event count",
+        "value": {
+          "minutes": 408.5,
+          "events": 16
+        }
+      },
+      "proposed_intervention": {
+        "statement": "Stratify OTHER CALIBRATION events by location, product, duration, and observed condition; verify the dominant mode before piloting a targeted standard, inspection, or response change.",
+        "statement_type": "hypothesis_requiring_validation"
+      },
+      "evaluation_metrics": [
+        "selected stop duration minutes and event count",
+        "reported line-level OEE components",
+        "good and total production quantity",
+        "quality and safety guardrails"
+      ],
+      "comparison_methodology": "Pre-register the analysis window and intervention exposure; prefer randomized, staggered, or matched concurrent comparison. If only before/after is feasible, normalize exposure and report it as observational.",
+      "potential_confounders": [
+        "product mix",
+        "production schedule",
+        "staffing",
+        "maintenance activity",
+        "material conditions",
+        "calendar effects"
+      ],
+      "success_criteria": "Before execution, manufacturing owners must set a numeric target and guardrails. Evidence should show improvement versus the pre-specified comparator without unacceptable quality or safety deterioration.",
+      "risks_and_limitations": [
+        "The observed association does not establish root cause.",
+        "A change could shift losses to quality, safety, or another process stage.",
+        "Product mix, schedule, staffing, maintenance, and calendar effects may confound comparisons."
+      ],
+      "causal_claim_policy": "Do not claim causality from an uncontrolled before/after difference.",
+      "autonomous_process_change": false
+    },
+    "unplanned-kiln-car-starvation": {
+      "idea_id": "unplanned-kiln-car-starvation",
+      "hypothesis": {
+        "statement": "One or more repeatable operating conditions may contribute to recurring kiln car starvation events.",
+        "statement_type": "hypothesis"
+      },
+      "required_data": [
+        "Contemporaneous product and operating-condition context",
+        "Consistent event cause coding and intervention exposure",
+        "Safety, quality, and production outcomes during validation"
+      ],
+      "baseline_kpi": {
+        "metric": "selected stop duration minutes and event count",
+        "value": {
+          "minutes": 277.5,
+          "events": 21
+        }
+      },
+      "proposed_intervention": {
+        "statement": "Stratify KILN CAR STARVATION events by location, product, duration, and observed condition; verify the dominant mode before piloting a targeted standard, inspection, or response change.",
+        "statement_type": "hypothesis_requiring_validation"
+      },
+      "evaluation_metrics": [
+        "selected stop duration minutes and event count",
+        "reported line-level OEE components",
+        "good and total production quantity",
+        "quality and safety guardrails"
+      ],
+      "comparison_methodology": "Pre-register the analysis window and intervention exposure; prefer randomized, staggered, or matched concurrent comparison. If only before/after is feasible, normalize exposure and report it as observational.",
+      "potential_confounders": [
+        "product mix",
+        "production schedule",
+        "staffing",
+        "maintenance activity",
+        "material conditions",
+        "calendar effects"
+      ],
+      "success_criteria": "Before execution, manufacturing owners must set a numeric target and guardrails. Evidence should show improvement versus the pre-specified comparator without unacceptable quality or safety deterioration.",
+      "risks_and_limitations": [
+        "The observed association does not establish root cause.",
+        "A change could shift losses to quality, safety, or another process stage.",
+        "Product mix, schedule, staffing, maintenance, and calendar effects may confound comparisons."
+      ],
+      "causal_claim_policy": "Do not claim causality from an uncontrolled before/after difference.",
+      "autonomous_process_change": false
+    },
+    "quality-after-lss-observed-decline": {
+      "idea_id": "quality-after-lss-observed-decline",
+      "hypothesis": {
+        "statement": "The lower after-LSS average quality may be associated with product mix or operating conditions not represented in the current shift table.",
+        "statement_type": "hypothesis"
+      },
+      "required_data": [
+        "Contemporaneous product and operating-condition context",
+        "Consistent event cause coding and intervention exposure",
+        "Safety, quality, and production outcomes during validation"
+      ],
+      "baseline_kpi": {
+        "metric": "idea-specific source KPI or anomaly evidence",
+        "value": [
+          {
+            "metric": "metric",
+            "value": "average_quality",
+            "source": "compare_lss_periods()",
+            "statement_type": "verified_observation"
+          },
+          {
+            "metric": "before_lss",
+            "value": 0.9834790322580645,
+            "source": "compare_lss_periods()",
+            "statement_type": "verified_observation"
+          },
+          {
+            "metric": "after_lss",
+            "value": 0.9705006297906976,
+            "source": "compare_lss_periods()",
+            "statement_type": "verified_observation"
+          },
+          {
+            "metric": "absolute_difference",
+            "value": -0.012978402467366923,
+            "source": "compare_lss_periods()",
+            "statement_type": "verified_observation"
+          },
+          {
+            "metric": "relative_change_percent",
+            "value": -1.319642009811694,
+            "source": "compare_lss_periods()",
+            "statement_type": "verified_observation"
+          }
+        ]
+      },
+      "proposed_intervention": {
+        "statement": "Collect defect type, product mix, material, and process-setting data and compare like-for-like production cohorts before selecting a quality intervention.",
+        "statement_type": "hypothesis_requiring_validation"
+      },
+      "evaluation_metrics": [
+        "idea-specific source KPI or anomaly evidence",
+        "reported line-level OEE components",
+        "good and total production quantity",
+        "quality and safety guardrails"
+      ],
+      "comparison_methodology": "Pre-register the analysis window and intervention exposure; prefer randomized, staggered, or matched concurrent comparison. If only before/after is feasible, normalize exposure and report it as observational.",
+      "potential_confounders": [
+        "product mix",
+        "production schedule",
+        "staffing",
+        "maintenance activity",
+        "material conditions",
+        "calendar effects"
+      ],
+      "success_criteria": "Before execution, manufacturing owners must set a numeric target and guardrails. Evidence should show improvement versus the pre-specified comparator without unacceptable quality or safety deterioration.",
+      "risks_and_limitations": [
+        "The observed association does not establish root cause.",
+        "A change could shift losses to quality, safety, or another process stage.",
+        "Product mix, schedule, staffing, maintenance, and calendar effects may confound comparisons."
+      ],
+      "causal_claim_policy": "Do not claim causality from an uncontrolled before/after difference.",
+      "autonomous_process_change": false
+    }
+  },
+  "ranking_sensitivity": {
+    "balanced": [
+      {
+        "idea_id": "unplanned-manual-brick-handling",
+        "rank": 1,
+        "score": 92.5
+      },
+      {
+        "idea_id": "unplanned-automation-failure",
+        "rank": 2,
+        "score": 83.83081441287526
+      },
+      {
+        "idea_id": "unplanned-mechanical-failure",
+        "rank": 3,
+        "score": 82.66925337738094
+      },
+      {
+        "idea_id": "consensus-anomalous-shifts",
+        "rank": 4,
+        "score": 74.75
+      },
+      {
+        "idea_id": "planned-no-production-schedule",
+        "rank": 5,
+        "score": 74.5
+      },
+      {
+        "idea_id": "unplanned-rack-starvation",
+        "rank": 6,
+        "score": 62.21597920061581
+      },
+      {
+        "idea_id": "unplanned-racks",
+        "rank": 7,
+        "score": 53.11680335232078
+      },
+      {
+        "idea_id": "unplanned-other-failure",
+        "rank": 8,
+        "score": 49.99476199878274
+      },
+      {
+        "idea_id": "unplanned-other-calibration",
+        "rank": 9,
+        "score": 49.28858478764424
+      },
+      {
+        "idea_id": "unplanned-kiln-car-starvation",
+        "rank": 10,
+        "score": 47.82169903126613
+      },
+      {
+        "idea_id": "quality-after-lss-observed-decline",
+        "rank": 11,
+        "score": 39.86874703434093
+      }
+    ],
+    "impact_focused": [
+      {
+        "idea_id": "unplanned-manual-brick-handling",
+        "rank": 1,
+        "score": 93.18181818181817
+      },
+      {
+        "idea_id": "unplanned-automation-failure",
+        "rank": 2,
+        "score": 84.78756089546853
+      },
+      {
+        "idea_id": "unplanned-mechanical-failure",
+        "rank": 3,
+        "score": 84.78407708920695
+      },
+      {
+        "idea_id": "consensus-anomalous-shifts",
+        "rank": 4,
+        "score": 79.99999999999999
+      },
+      {
+        "idea_id": "planned-no-production-schedule",
+        "rank": 5,
+        "score": 79.99999999999999
+      },
+      {
+        "idea_id": "unplanned-rack-starvation",
+        "rank": 6,
+        "score": 58.80397832826668
+      },
+      {
+        "idea_id": "unplanned-racks",
+        "rank": 7,
+        "score": 49.75419296878654
+      },
+      {
+        "idea_id": "unplanned-other-calibration",
+        "rank": 8,
+        "score": 46.67591421626331
+      },
+      {
+        "idea_id": "unplanned-other-failure",
+        "rank": 9,
+        "score": 46.57348627102504
+      },
+      {
+        "idea_id": "unplanned-kiln-car-starvation",
+        "rank": 10,
+        "score": 44.5281198731093
+      },
+      {
+        "idea_id": "quality-after-lss-observed-decline",
+        "rank": 11,
+        "score": 35.99837277187134
+      }
+    ],
+    "evidence_focused": [
+      {
+        "idea_id": "unplanned-manual-brick-handling",
+        "rank": 1,
+        "score": 92.14285714285714
+      },
+      {
+        "idea_id": "unplanned-automation-failure",
+        "rank": 2,
+        "score": 85.12014204448886
+      },
+      {
+        "idea_id": "unplanned-mechanical-failure",
+        "rank": 3,
+        "score": 83.7386999261222
+      },
+      {
+        "idea_id": "planned-no-production-schedule",
+        "rank": 4,
+        "score": 75.0
+      },
+      {
+        "idea_id": "consensus-anomalous-shifts",
+        "rank": 5,
+        "score": 74.52380952380952
+      },
+      {
+        "idea_id": "unplanned-rack-starvation",
+        "rank": 6,
+        "score": 69.5960313717712
+      },
+      {
+        "idea_id": "unplanned-racks",
+        "rank": 7,
+        "score": 62.318951991215734
+      },
+      {
+        "idea_id": "unplanned-other-failure",
+        "rank": 8,
+        "score": 59.8517994396958
+      },
+      {
+        "idea_id": "unplanned-other-calibration",
+        "rank": 9,
+        "score": 58.97087273366351
+      },
+      {
+        "idea_id": "unplanned-kiln-car-starvation",
+        "rank": 10,
+        "score": 58.06835651564292
+      },
+      {
+        "idea_id": "quality-after-lss-observed-decline",
+        "rank": 11,
+        "score": 47.427719070980224
+      }
+    ]
+  }
+}

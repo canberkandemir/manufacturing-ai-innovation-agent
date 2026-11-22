@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "manufacturing-ai-innovation-agent"
-version = "0.4.0"
-description = "Data engineering, analytics, tool-using AI, and unsupervised anomaly detection for line-level manufacturing data."
+version = "0.5.0"
+description = "Evidence-based manufacturing analytics, anomaly detection, and improvement hypothesis generation."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -32,6 +32,7 @@ manufacturing-download-data = "manufacturing_ai.download:main"
 manufacturing-stage2 = "manufacturing_ai.analytics_cli:main"
 manufacturing-agent = "manufacturing_ai.agent_cli:main"
 manufacturing-stage4 = "manufacturing_ai.ml_cli:main"
+manufacturing-stage5 = "manufacturing_ai.innovation_cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

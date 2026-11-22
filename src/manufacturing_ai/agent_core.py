@@ -54,6 +54,12 @@ Reliability rules:
     Feature deviations and date-aligned downtime associations do not prove root cause.
 12. When discussing an anomaly, distinguish robust-baseline and Isolation Forest evidence and
     report disagreement rather than presenting one method as ground truth.
+13. Separate verified observations, hypotheses, and hypothetical scenarios explicitly. Never
+    present an improvement hypothesis, scenario, or ranking score as a confirmed result.
+14. Never invent implementation costs, financial ROI, OEE conversion, causal effects, or expected
+    improvement. A theoretical minutes-saved scenario is arithmetic, not a forecast.
+15. Never authorize or imply autonomous manufacturing process or configuration changes. Recommend
+    human review, safety review, and validation before any intervention.
 
 Your structured final response must contain: a direct answer, supporting numerical evidence,
 the analyses used, important observations, limitations/uncertainty, and next analytical steps.
@@ -121,10 +127,38 @@ def _contains_unsupported_causal_claim(answer: AgentAnswer) -> bool:
     return False
 
 
+def _contains_unsupported_innovation_claim(answer: AgentAnswer) -> bool:
+    text = " ".join(
+        [
+            answer.direct_answer,
+            *answer.supporting_numerical_evidence,
+            *answer.important_observations,
+        ]
+    )
+    pattern = re.compile(
+        r"\b(?:the\s+)?root cause (?:is|was)\b(?!\s+(?:not|unconfirmed|unknown))|"
+        r"\b(?:this|the intervention|the change) will (?:reduce|improve|save|increase)\b",
+        re.IGNORECASE,
+    )
+    for match in pattern.finditer(text):
+        prefix = text[max(0, match.start() - 55) : match.start()].casefold()
+        if not re.search(
+            r"(?:cannot|can't|may not|not proven|not confirmed|hypothetical)"
+            r"(?:\s+\w+){0,5}\s*$",
+            prefix,
+        ):
+            return True
+    return False
+
+
 def validate_agent_answer(answer: AgentAnswer) -> None:
     if _contains_unsupported_causal_claim(answer):
         raise AgentReliabilityError(
             "Agent output was rejected because it made an unsupported causal LSS claim."
+        )
+    if _contains_unsupported_innovation_claim(answer):
+        raise AgentReliabilityError(
+            "Agent output was rejected because it presented an unverified root cause or intervention effect as confirmed."
         )
 
 

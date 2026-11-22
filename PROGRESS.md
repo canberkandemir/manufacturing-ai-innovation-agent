@@ -67,6 +67,20 @@ Last updated: 2026-11-22
 - Added five interactive plots, a 105-row anomaly result table, an actual-data Markdown report, and ML methodology documentation.
 - Added synthetic regression coverage for feature engineering, missing/constant/small data, reproducibility, scores, persistence, leakage prevention, tool schemas, and mocked Agent orchestration.
 
+### Stage 5 — AI Innovation & Recommendation Engine
+
+- Added deterministic opportunity discovery using existing unplanned-downtime Pareto, recurrence, location, KPI comparison, and anomaly calculations.
+- Kept `NO PRODUCTION SCHEDULE` explicitly classified as planned time not included in OEE and separate from equipment failures.
+- Added structured proposals separating verified observations, hypotheses, interventions requiring validation, mechanisms, additional data, risks, evidence limitations, and source references.
+- Added sample downtime event IDs and consensus anomaly shift IDs/dates for evidence traceability.
+- Added 5%, 10%, and 20% arithmetic downtime-reduction scenarios labeled hypothetical and excluded OEE, production, financial, and ROI conversions.
+- Added a configurable weighted ranking with balanced, impact-focused, and evidence-focused sensitivity profiles.
+- Added validation plans with baselines, guardrails, comparison designs, confounders, success-criteria procedure, and explicit causal limits.
+- Added five typed, read-only Agent tools and stronger observation/hypothesis/scenario and no-autonomous-action instructions.
+- Added an offline `manufacturing-stage5` CLI that requires no API key.
+- Generated the real-data Innovation report, 11-proposal JSON backlog, CSV backlog, and validation plans.
+- Documented the evidence contract, opportunity rules, scenarios, ranking, and validation methodology.
+
 ## Verification
 
 - Repository inspection: no pre-existing project files or `AGENTS.md`; Git repository initially had no commits.
@@ -79,6 +93,7 @@ Last updated: 2026-11-22
 - Stage 2 checkpoint: 16 tests passed with deprecation warnings treated as errors.
 - Stage 3 full suite: 26 tests passed with deprecation warnings treated as errors.
 - Stage 4 full suite: 35 tests passed with warnings treated as errors.
+- Stage 5 full suite: 44 tests passed with warnings treated as errors.
 - Downloader idempotency: first run downloaded and verified four files; second run skipped four already-valid files.
 - Real pipeline: 105 accepted OEE shifts, 1,175 accepted downtime events, zero rejected business records, and zero duplicate business records.
 - Source padding: 2,485 completely blank rows identified and ignored while preserving raw files.
@@ -97,6 +112,12 @@ Last updated: 2026-11-22
 - Isolation Forest contamination sensitivity was 6, 9, and 11 flags at contamination 0.05, 0.08, and 0.10 respectively.
 - All 105 OEE dates matched period/date downtime aggregates; two downtime-only dates were excluded. Core-vs-downtime feature flag Jaccard was 0.6364.
 - Offline mocked Agent execution selected the new anomaly tool and returned structured output without an API request.
+- Real Stage 5 run generated 11 opportunities and validation plans with deterministic evidence references.
+- The top three investigation priorities were manual brick handling, automation failure, and mechanical failure.
+- Manual brick handling accounted for 214 unplanned events and 2,522.9 minutes; its 5%/10%/20% arithmetic scenarios were 126.145/252.29/504.58 minutes.
+- Automation failure accounted for 155 unplanned events and 2,196.1 minutes; mechanical failure accounted for 124 events and 2,269.0 minutes.
+- Nine consensus anomaly shifts were retained as higher-priority investigation candidates without treating them as confirmed failures.
+- Offline mocked Agent execution selected the Innovation tool and returned separately typed observations and hypotheses without an API request.
 
 ## Stage 2 observed findings
 
@@ -137,13 +158,18 @@ These are descriptive, observational differences. They do not demonstrate a caus
 - Robust-baseline multiple-feature flags are descriptive deviations, not formal root-cause or failure tests.
 - Periods are non-overlapping, so period-specific flag counts may reflect distribution shift or unmeasured conditions.
 - Persisted joblib artifacts use pickle internally and must only be loaded from trusted project output.
+- Stage 5 proposals are rule-based hypotheses; their mechanisms and interventions have not been validated by manufacturing subject-matter experts.
+- Ranking component scales support transparent relative prioritization but are judgment-based and are not cost, ROI, or probability estimates.
+- Scenario minutes assume proportional reduction of the historical category total and do not predict future performance.
+- Validation success thresholds require owner input because no intervention target, safety tolerance, or business cost data is available.
+- The current data cannot establish whether planned no-schedule time is avoidable or operationally desirable.
 
-## Remaining before Stage 5
+## Remaining before Stage 6
 
 1. Run the guarded live smoke test only after the user explicitly approves a paid request and configures a valid key.
 2. Evaluate live answers against `evals/stage3_scenarios.json` before production use.
-3. Review flagged shifts with manufacturing subject-matter experts and, if possible, establish validated anomaly labels.
-4. Preserve anomaly uncertainty and temporal-alignment limitations in any future recommendation workflow.
-5. Do not begin the Innovation & Recommendation Engine without explicit Stage 5 instruction.
+3. Review anomaly flags and improvement hypotheses with manufacturing, safety, quality, and planning owners.
+4. Define intervention-specific targets, guardrails, cost inputs, and approved experimental designs before operational trials.
+5. Do not begin the dashboard, final integration, or deployment work without explicit Stage 6 instruction.
 
-Stage 4 is complete and reproducible offline. Stage 5 has not started and requires explicit user instruction.
+Stage 5 is complete and reproducible offline. Stage 6 has not started and requires explicit user instruction.

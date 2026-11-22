@@ -1,4 +1,4 @@
-"""Validated SDK tools backed by deterministic analytics and Stage 4 ML."""
+"""Validated SDK tools backed by deterministic analytics, ML, and innovation."""
 
 from __future__ import annotations
 
@@ -17,6 +17,14 @@ from .analytics import (
     get_production_trends as calculate_production_trends,
 )
 from .agent_models import AnalyticsAgentContext, json_compatible
+from .innovation import (
+    DEFAULT_RANKING_WEIGHTS,
+    create_validation_plan as calculate_validation_plan,
+    evaluate_improvement_idea as calculate_idea_evaluation,
+    generate_improvement_ideas as calculate_improvement_ideas,
+    identify_improvement_opportunities as calculate_opportunities,
+    rank_improvement_ideas as calculate_ranked_ideas,
+)
 from .ml_analysis import (
     investigate_anomalous_shift as calculate_anomaly_investigation,
     run_anomaly_detection,
@@ -335,6 +343,120 @@ def summarize_anomaly_patterns_tool(
     )
 
 
+@function_tool(name_override="identify_improvement_opportunities")
+def identify_improvement_opportunities_tool(
+    ctx: RunContextWrapper[AnalyticsAgentContext],
+    top_unplanned_reasons: Annotated[int, Field(ge=1, le=15)] = 8,
+    max_results: Annotated[int, Field(ge=1, le=20)] = 10,
+) -> str:
+    """Identify evidence-supported opportunities without proposing root causes."""
+    ctx.context.consume_tool_call("identify_improvement_opportunities")
+    records = calculate_opportunities(
+        ctx.context.database_path, top_unplanned_reasons=top_unplanned_reasons
+    )
+    return _tool_result(
+        ctx,
+        "identify_improvement_opportunities",
+        {
+            "opportunity_count": len(records),
+            "returned_count": min(len(records), max_results),
+            "truncated": len(records) > max_results,
+            "records": records[:max_results],
+            "interpretation": "Verified observations for investigation; no root cause or intervention effect is established.",
+        },
+    )
+
+
+@function_tool(name_override="generate_improvement_ideas")
+def generate_improvement_ideas_tool(
+    ctx: RunContextWrapper[AnalyticsAgentContext],
+    max_results: Annotated[int, Field(ge=1, le=15)] = 5,
+) -> str:
+    """Generate traceable hypotheses and interventions from deterministic evidence."""
+    ctx.context.consume_tool_call("generate_improvement_ideas")
+    ideas = calculate_ranked_ideas(calculate_improvement_ideas(ctx.context.database_path))
+    return _tool_result(
+        ctx,
+        "generate_improvement_ideas",
+        {
+            "idea_count": len(ideas),
+            "returned_count": min(len(ideas), max_results),
+            "truncated": len(ideas) > max_results,
+            "ideas": ideas[:max_results],
+            "autonomous_action_permitted": False,
+        },
+    )
+
+
+@function_tool(name_override="evaluate_improvement_idea")
+def evaluate_improvement_idea_tool(
+    ctx: RunContextWrapper[AnalyticsAgentContext],
+    idea_id: Annotated[str, Field(min_length=1, max_length=200)],
+) -> str:
+    """Evaluate one known idea, its scenarios, evidence, and validation needs."""
+    ctx.context.consume_tool_call("evaluate_improvement_idea")
+    return _tool_result(
+        ctx,
+        "evaluate_improvement_idea",
+        calculate_idea_evaluation(ctx.context.database_path, idea_id=idea_id),
+    )
+
+
+@function_tool(name_override="rank_improvement_ideas")
+def rank_improvement_ideas_tool(
+    ctx: RunContextWrapper[AnalyticsAgentContext],
+    ranking_profile: Literal["balanced", "impact_focused", "evidence_focused"] = "balanced",
+    max_results: Annotated[int, Field(ge=1, le=15)] = 10,
+) -> str:
+    """Rank ideas using a documented score and selectable weight profile."""
+    ctx.context.consume_tool_call("rank_improvement_ideas")
+    profiles = {
+        "balanced": DEFAULT_RANKING_WEIGHTS,
+        "impact_focused": {**DEFAULT_RANKING_WEIGHTS, "magnitude": 0.35, "frequency": 0.10},
+        "evidence_focused": {**DEFAULT_RANKING_WEIGHTS, "evidence_strength": 0.30, "potential_operational_impact": 0.05},
+    }
+    ranked = calculate_ranked_ideas(
+        calculate_improvement_ideas(ctx.context.database_path),
+        weights=profiles[ranking_profile],
+    )
+    compact = [
+        {
+            "priority_rank": item["priority_rank"],
+            "idea_id": item["idea_id"],
+            "title": item["title"],
+            "priority_score": item["priority_score"],
+            "ranking_components": item["ranking_components"],
+            "requires_further_investigation": item["requires_further_investigation"],
+        }
+        for item in ranked[:max_results]
+    ]
+    return _tool_result(
+        ctx,
+        "rank_improvement_ideas",
+        {
+            "ranking_profile": ranking_profile,
+            "idea_count": len(ranked),
+            "returned_count": len(compact),
+            "records": compact,
+            "interpretation": "Relative investigation priority, not expected ROI or predicted benefit.",
+        },
+    )
+
+
+@function_tool(name_override="create_validation_plan")
+def create_validation_plan_tool(
+    ctx: RunContextWrapper[AnalyticsAgentContext],
+    idea_id: Annotated[str, Field(min_length=1, max_length=200)],
+) -> str:
+    """Create a controlled-comparison-oriented plan for a known idea."""
+    ctx.context.consume_tool_call("create_validation_plan")
+    return _tool_result(
+        ctx,
+        "create_validation_plan",
+        calculate_validation_plan(ctx.context.database_path, idea_id=idea_id),
+    )
+
+
 ANALYTICS_TOOLS = [
     get_kpi_summary_tool,
     analyze_downtime_tool,
@@ -345,4 +467,9 @@ ANALYTICS_TOOLS = [
     detect_anomalous_shifts_tool,
     investigate_anomalous_shift_tool,
     summarize_anomaly_patterns_tool,
+    identify_improvement_opportunities_tool,
+    generate_improvement_ideas_tool,
+    evaluate_improvement_idea_tool,
+    rank_improvement_ideas_tool,
+    create_validation_plan_tool,
 ]

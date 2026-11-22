@@ -28,6 +28,7 @@ from manufacturing_ai.agent_tools import (
     analyze_stop_locations_tool,
     compare_lss_periods_tool,
     detect_anomalous_shifts_tool,
+    generate_improvement_ideas_tool,
     get_kpi_summary_tool,
 )
 
@@ -167,6 +168,28 @@ async def test_ml_tool_schema_and_compact_output(analytics_database: Path) -> No
 
     invalid = await detect_anomalous_shifts_tool.on_invoke_tool(
         ctx, '{"contamination":0.9}'
+    )
+    assert "error" in invalid.casefold()
+
+
+@pytest.mark.asyncio
+async def test_innovation_tool_separates_evidence_and_hypotheses(
+    analytics_database: Path,
+) -> None:
+    output = await generate_improvement_ideas_tool.on_invoke_tool(
+        _tool_context(analytics_database, "generate_improvement_ideas"),
+        '{"max_results":2}',
+    )
+    payload = json.loads(output)
+    assert payload["ok"] is True
+    assert payload["data"]["returned_count"] == 2
+    first = payload["data"]["ideas"][0]
+    assert first["problem_or_observed_opportunity"]["statement_type"] == "verified_observation"
+    assert first["improvement_hypothesis"]["statement_type"] == "hypothesis"
+    assert first["autonomous_action_permitted"] is False
+    invalid = await generate_improvement_ideas_tool.on_invoke_tool(
+        _tool_context(analytics_database, "generate_improvement_ideas"),
+        '{"max_results":0}',
     )
     assert "error" in invalid.casefold()
 
@@ -324,6 +347,34 @@ async def test_mocked_agent_selects_ml_tool_without_api_call(
 
 
 @pytest.mark.asyncio
+async def test_mocked_agent_selects_innovation_tool_without_api_call(
+    analytics_database: Path,
+) -> None:
+    model = SequenceModel(
+        [
+            [_tool_call("generate_improvement_ideas", {"max_results": 3}, 1)],
+            [
+                _final_message(
+                    _answer(
+                        direct_answer="The ranked items are hypotheses for controlled validation, not authorized process changes.",
+                        limitations_and_uncertainty=[
+                            "Scenario minutes are hypothetical arithmetic and no causal effect or ROI is established."
+                        ],
+                    ),
+                    2,
+                )
+            ],
+        ]
+    )
+    result = await ManufacturingAgentService(
+        _settings(analytics_database), model_override=model
+    ).ask("What improvement ideas should we investigate?")
+    assert result.answer.tools_used == ["generate_improvement_ideas"]
+    assert result.usage["tool_calls"] == 1
+    assert model.calls == 2
+
+
+@pytest.mark.asyncio
 async def test_machine_level_question_reports_unavailable_data(
     analytics_database: Path,
 ) -> None:
@@ -365,6 +416,22 @@ def test_unsupported_causal_claim_is_rejected() -> None:
                 direct_answer="OEE was higher after LSS.",
                 limitations_and_uncertainty=[
                     "The data cannot establish that LSS caused the observed difference."
+                ],
+            )
+        )
+    )
+    with pytest.raises(AgentReliabilityError, match="unverified root cause"):
+        validate_agent_answer(
+            AgentAnswer.model_validate(
+                _answer(direct_answer="The root cause is manual brick handling, and the intervention will reduce downtime.")
+            )
+        )
+    validate_agent_answer(
+        AgentAnswer.model_validate(
+            _answer(
+                direct_answer="The root cause is not confirmed; manual brick handling is an observed category for investigation.",
+                limitations_and_uncertainty=[
+                    "The root cause and intervention effect are not confirmed."
                 ],
             )
         )
