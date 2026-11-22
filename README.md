@@ -1,8 +1,13 @@
 # Manufacturing AI Innovation Agent
 
-Stage 1 establishes a reproducible data foundation for the published heavy-clay production-line dataset. It ingests line-level OEE shift measurements and downtime events from before and after Lean Six Sigma (LSS), validates and normalizes them, writes SQLite tables, and produces a compact exploratory JSON report.
+Stages 1 and 2 provide a reproducible data and deterministic analytics foundation for the published heavy-clay production-line dataset. The project ingests line-level OEE shift measurements and downtime events from before and after Lean Six Sigma (LSS), validates and normalizes them, writes SQLite tables, calculates manufacturing KPIs, and generates reusable reports and Plotly visualizations.
 
-Only **Stage 1: Data Engineering & SQL** is implemented. There is no agentic AI, machine learning, recommendation engine, dashboard, or Stage 2 analysis in this repository.
+Implemented scope:
+
+- **Stage 1: Data Engineering & SQL**
+- **Stage 2: Manufacturing Data Analytics**
+
+There is no agentic AI, machine learning, recommendation engine, or dashboard in this repository.
 
 ## Architecture
 
@@ -23,6 +28,13 @@ storage.py ------- normalized SQLite tables + rejected records
         |
         v
 analysis.py ------ reports/eda_summary.json
+        |
+        v
+analytics.py ----- read-only KPI, downtime, Pareto, and LSS comparison tools
+        |
+        +--> analytics_report.py -- JSON, CSV, and Markdown
+        |
+        +--> visualization.py ---- Plotly HTML reports
 ```
 
 The modules under `src/manufacturing_ai/` separate configuration, ingestion, preprocessing, storage, analysis, orchestration, and the CLI. Source CSVs are never rewritten. Generated data and real CSVs are excluded from Git.
@@ -30,7 +42,7 @@ The modules under `src/manufacturing_ai/` separate configuration, ingestion, pre
 ## Requirements and installation
 
 - Python 3.11 or newer
-- pandas, NumPy, SQLite (included with Python), and pytest for development
+- pandas, NumPy, Plotly, SQLite (included with Python), and pytest for development
 
 ```bash
 python3.11 -m venv .venv
@@ -93,6 +105,102 @@ manufacturing-stage1 \
 
 The command requires all four files and fails with an actionable error when a file or required column is absent. It creates the generated SQLite database only after all inputs have been read and preprocessed.
 
+## Run Stage 2 analytics
+
+After generating the Stage 1 database:
+
+```bash
+manufacturing-stage2
+```
+
+Equivalent module invocation with explicit paths:
+
+```bash
+python -m manufacturing_ai.analytics_cli \
+  --database data/processed/manufacturing.sqlite \
+  --output-dir reports
+```
+
+Stage 1 commands remain unchanged. Stage 2 opens SQLite in read-only/query-only mode and does not alter source or normalized records.
+
+## Analytics API
+
+The deterministic functions in `manufacturing_ai.analytics` are independent of any LLM or user interface:
+
+- `get_kpi_summary()`: shift KPI distributions, planned-time-weighted means, quantities, source stop totals, downtime frequency, duration, and normalization per shift.
+- `analyze_downtime()`: duration/frequency aggregation and Pareto percentages by stop group, reason, location, or exact source stop type.
+- `analyze_stop_locations()`: location-specific convenience wrapper.
+- `compare_lss_periods()`: before/after values, absolute differences, and relative percentage changes.
+- `get_production_trends()`: JSON-ready shift-level KPI and quantity records.
+- `get_oee_component_discrepancies()`: reported OEE, component product, tolerance flags, and performance-above-one flags.
+
+Functions support ISO date ranges, LSS period filters, and available downtime dimensions including group, reason, location, type, and product code. Results contain only built-in JSON-compatible values.
+
+## KPI methodology
+
+| Metric | Definition | Unit / denominator |
+|---|---|---|
+| Reported OEE | Arithmetic mean of source-reported line OEE | Ratio per selected OEE shift |
+| Availability / Performance / Quality | Arithmetic mean of the corresponding reported shift KPI | Ratio per selected OEE shift |
+| Planned-time-weighted KPI | Weighted arithmetic mean of a reported KPI using planned-time seconds | Ratio; not a recalculated OEE formula |
+| Total downtime | Sum of source-reported event duration | Minutes |
+| Downtime frequency | Count of source downtime events | Events |
+| Average event duration | Total duration divided by event count | Minutes per event |
+| Downtime per shift | Event downtime divided by selected OEE shift count | Minutes per shift |
+| Events per shift | Event count divided by selected OEE shift count | Events per shift |
+| Quantity-weighted quality | Total good quantity divided by total quantity | Ratio |
+
+Average shift-level metrics and aggregate/weighted measures are returned separately. Reported OEE is never overwritten with `availability × performance × quality`. Performance values above 1 and documented component-product discrepancies remain visible.
+
+Planned downtime uses the exact source classifications:
+
+- `Planned - Included in OEE`
+- `Planned - Not included in OEE`
+- `Unplanned`
+
+## Stage 2 outputs
+
+Running Stage 2 creates:
+
+```text
+reports/
+├── analytics_summary.json
+├── analytics_report.md
+├── tables/
+│   ├── kpi_by_period.csv
+│   ├── lss_comparison.csv
+│   ├── downtime_by_stop_group.csv
+│   ├── downtime_by_stop_reason.csv
+│   ├── downtime_by_stop_location.csv
+│   ├── planned_vs_unplanned.csv
+│   ├── planned_vs_unplanned_by_period.csv
+│   ├── oee_component_discrepancies.csv
+│   └── production_trends.csv
+└── plots/
+    ├── oee_trends.html
+    ├── apq_comparison.html
+    ├── downtime_pareto.html
+    ├── downtime_by_location.html
+    ├── planned_vs_unplanned.html
+    └── lss_kpi_comparison.html
+```
+
+Plotly HTML files use the CDN build to remain small and interactive. Plotting functions are reusable by a future dashboard but no dashboard is implemented.
+
+## Verified real-data findings
+
+| Metric | Before LSS | After LSS | Observed relative change |
+|---|---:|---:|---:|
+| Average reported OEE | 59.07% | 64.30% | +8.86% |
+| Average availability | 64.37% | 69.73% | +8.33% |
+| Average performance | 92.93% | 95.01% | +2.23% |
+| Average quality | 98.35% | 97.05% | −1.32% |
+| Downtime minutes per shift | 167.55 | 202.56 | +20.90% |
+| Downtime events per shift | 10.24 | 12.56 | +22.61% |
+| Good quantity per shift | 31,070.69 | 30,224.70 | −2.72% |
+
+Across both periods, `NO PRODUCTION SCHEDULE` contributes the most downtime by reason (4,180.7 minutes), while `EXTRUDER PRESS` contributes the most by location (5,482.6 minutes). These are observed associations and prioritization signals, not causal findings. Periods differ in dates, shift counts, and potentially product mix and operating conditions.
+
 ## Validation and preprocessing
 
 - Required source columns use exact per-file contracts derived from the real CSVs, with case-insensitive whitespace-normalized matching.
@@ -126,9 +234,10 @@ Foreign keys, checks, uniqueness constraints, and query indexes enforce basic in
 python -m pytest
 ```
 
-Tests use temporary, clearly synthetic fixtures and cover the four-file contract, immutability of source files, header failures, missing-file failures, period labeling, numeric validation, duplicate handling, overnight timestamps, SQLite integrity, foreign keys, row counts, and report sections.
+Tests use temporary, clearly synthetic fixtures. They cover Stage 1 contracts and integrity plus KPI calculations, weighted measures, filtering, empty scopes, zero denominators, downtime aggregation, Pareto percentages, source stop types, normalized comparisons, performance above 1, component-product discrepancies, Plotly generation, JSON consistency, and independent SQL agreement.
 
 See [PROGRESS.md](PROGRESS.md) for status and limitations.
 
 The verified real-data results are recorded in [reports/data_validation.md](reports/data_validation.md).
+Stage 2 findings are recorded in [reports/analytics_report.md](reports/analytics_report.md).
 

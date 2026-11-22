@@ -1,0 +1,4 @@
+rank,stop_type,event_count,total_duration_minutes,average_duration_minutes,median_duration_minutes,maximum_duration_minutes,duration_percentage,cumulative_duration_percentage
+1,Unplanned,834,10306.2,12.357553956834533,8.0,276.8,53.965378211102866,53.965378211102866
+2,Planned - Included in OEE,283,4604.9,16.271731448763248,14.0,109.0,24.112201405397485,78.07757961650034
+3,Planned - Not included in OEE,58,4186.7,72.18448275862069,41.45,480.0,21.922420383499674,100.00000000000001

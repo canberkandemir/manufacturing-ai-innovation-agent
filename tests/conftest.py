@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import sqlite3
 
 import pytest
 
@@ -12,6 +13,7 @@ from manufacturing_ai.config import (
     OEE_AFTER_COLUMNS,
     OEE_COLUMNS,
 )
+from manufacturing_ai.storage import SCHEMA
 
 
 OEE_VALID = [
@@ -50,4 +52,57 @@ def synthetic_raw_dir(tmp_path: Path) -> Path:
         [[*DOWNTIME_VALID[:-1], "not-a-number"]],
     )
     return raw
+
+
+@pytest.fixture
+def analytics_database(tmp_path: Path) -> Path:
+    """Small controlled Stage 2 database; all records are synthetic."""
+    path = tmp_path / "analytics.sqlite"
+    with sqlite3.connect(path) as connection:
+        connection.executescript(SCHEMA)
+        sources = [
+            (1, "oee_before.csv", "oee", "before_lss"),
+            (2, "oee_after.csv", "oee", "after_lss"),
+            (3, "down_before.csv", "downtime", "before_lss"),
+            (4, "down_after.csv", "downtime", "after_lss"),
+        ]
+        connection.executemany(
+            """INSERT INTO source_files
+            (source_file_id, filename, record_type, period, checksum_sha256,
+             source_row_count, ignored_blank_row_count, accepted_row_count,
+             rejected_row_count, duplicate_row_count)
+            VALUES (?, ?, ?, ?, 'synthetic', 0, 0, 0, 0, 0)""",
+            sources,
+        )
+        oee_rows = [
+            (1, 2, "before_lss", "2025-01-01", 0.5, 0.5, 1.0, 1.0, 80, 0, 100, 100, 60, 120, 80, 100),
+            (1, 3, "before_lss", "2025-01-02", 0.7, 0.8, 0.9, 1.0, 240, 0, 300, 300, 120, 180, 90, 100),
+            (2, 2, "after_lss", "2025-02-01", 0.792, 0.8, 1.1, 0.9, 180, 0, 200, 200, 60, 120, 95, 100),
+        ]
+        connection.executemany(
+            """INSERT INTO oee_shift_records
+            (source_file_id, source_row_number, period, shift_date, oee,
+             availability, performance, quality, good_production_time_seconds,
+             slow_production_time_seconds, planned_time_seconds,
+             ideal_production_quantity, planned_stop_seconds,
+             unplanned_stop_seconds, good_quantity, total_quantity)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            oee_rows,
+        )
+        downtime_rows = [
+            (3, 2, "before_lss", "2025-01-01", "P1", "FAILURE", "JAM", "Unplanned", "A", None, "2025-01-01 08:00:00", "2025-01-01 08:10:00", 10),
+            (3, 3, "before_lss", "2025-01-01", "P1", "OPERATIONAL", "CLEANING", "Planned - Included in OEE", "B", None, "2025-01-01 09:00:00", "2025-01-01 09:20:00", 20),
+            (3, 4, "before_lss", "2025-01-02", "P2", "OPERATIONAL", "NO SCHEDULE", "Planned - Not included in OEE", "B", None, "2025-01-02 10:00:00", "2025-01-02 10:30:00", 30),
+            (4, 2, "after_lss", "2025-02-01", "P1", "FAILURE", "JAM", "Unplanned", "A", None, "2025-02-01 08:00:00", "2025-02-01 08:12:00", 12),
+            (4, 3, "after_lss", "2025-02-01", "P1", "OPERATIONAL", "CLEANING", "Planned - Included in OEE", "A", None, "2025-02-01 09:00:00", "2025-02-01 09:08:00", 8),
+        ]
+        connection.executemany(
+            """INSERT INTO downtime_events
+            (source_file_id, source_row_number, period, event_date, product_code,
+             stop_group, stop_reason, stop_type, stop_location, operator_comment,
+             stop_start_at, stop_end_at, stop_duration_minutes)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            downtime_rows,
+        )
+    return path
 

@@ -1,0 +1,7 @@
+period,rank,stop_type,event_count,total_duration_minutes,average_duration_minutes,median_duration_minutes,maximum_duration_minutes,duration_percentage,cumulative_duration_percentage
+before_lss,1,Unplanned,438,6185.2,14.121461187214612,9.0,276.8,59.54292535474307,59.54292535474307
+before_lss,2,Planned - Included in OEE,174,2850.9,16.384482758620692,13.0,109.0,27.44469473805811,86.98762009280118
+before_lss,3,Planned - Not included in OEE,23,1351.7,58.7695652173913,41.9,196.9,13.01237990719883,100.00000000000001
+after_lss,1,Unplanned,396,4121.0,10.406565656565656,7.0,233.0,47.3134328358209,47.3134328358209
+after_lss,2,Planned - Not included in OEE,35,2835.0,81.0,40.0,480.0,32.548794489093,79.8622273249139
+after_lss,3,Planned - Included in OEE,109,1754.0,16.091743119266056,16.0,61.0,20.137772675086108,100.00000000000001
