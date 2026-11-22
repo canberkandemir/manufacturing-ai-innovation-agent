@@ -1,6 +1,6 @@
 # Manufacturing AI Innovation Agent
 
-Stages 1–5 provide a reproducible data, deterministic analytics, tool-using AI, anomaly-detection, and evidence-based innovation foundation for the published heavy-clay production-line dataset. The project ingests line-level OEE shift measurements and downtime events from before and after Lean Six Sigma (LSS), calculates manufacturing KPIs, identifies unusual shifts, and produces traceable improvement hypotheses and validation plans.
+All six planned stages are implemented: reproducible data engineering, deterministic analytics, tool-using AI, anomaly detection, evidence-based innovation, and a locally runnable Streamlit decision-support application for the published heavy-clay production-line dataset.
 
 Implemented scope:
 
@@ -9,8 +9,9 @@ Implemented scope:
 - **Stage 3: Agentic AI Core**
 - **Stage 4: Machine Learning & Anomaly Detection**
 - **Stage 5: AI Innovation & Recommendation Engine**
+- **Stage 6: Dashboard, End-to-End Integration & Final Delivery**
 
-There is no supervised failure prediction, autonomous process control, financial ROI model, or dashboard in this repository.
+The project remains read-only decision support. It contains no supervised failure prediction, autonomous process control, financial ROI model, or externally deployed service.
 
 ## Architecture
 
@@ -62,6 +63,14 @@ innovation.py --- opportunities + hypotheses + scenarios + ranking
         |
         v
 innovation_reporting.py -- JSON, CSV, and Markdown backlog
+        |
+        v
+dashboard.py ---- cached read-only integration facade
+        |
+        +--> integration.py -- cross-stage consistency verification
+        |
+        v
+streamlit_app.py - overview + analytics + anomalies + innovation + Agent chat
 ```
 
 The modules under `src/manufacturing_ai/` separate configuration, ingestion, preprocessing, storage, analysis, orchestration, and the CLI. Source CSVs are never rewritten. Raw CSVs, SQLite databases, model artifacts, environments, and credentials are excluded from Git; compact reproducible reports are tracked.
@@ -69,7 +78,7 @@ The modules under `src/manufacturing_ai/` separate configuration, ingestion, pre
 ## Requirements and installation
 
 - Python 3.11 or newer
-- pandas, NumPy, scikit-learn, joblib, Plotly, SQLite (included with Python), the official OpenAI Agents SDK, and pytest for development
+- pandas, NumPy, scikit-learn, joblib, Plotly, Streamlit, SQLite (included with Python), the official OpenAI Agents SDK, and pytest for development
 
 ```bash
 python3.11 -m venv .venv
@@ -383,6 +392,58 @@ Example Agent questions:
 
 See [docs/innovation_methodology.md](docs/innovation_methodology.md) for scoring, evidence rules, scenarios, and limitations.
 
+## Stage 6 Streamlit application
+
+Prepare every deterministic stage, verify cross-stage consistency, and launch locally:
+
+```bash
+manufacturing-download-data
+manufacturing-stage1
+manufacturing-stage2
+manufacturing-stage4
+manufacturing-stage5
+manufacturing-verify
+python -m streamlit run streamlit_app.py
+```
+
+Open `http://localhost:8501` if a browser does not open automatically. The application contains:
+
+- **Manufacturing Overview:** reported OEE/APQ metrics, normalized downtime, before/after LSS comparison, trends, Pareto, and locations.
+- **Production Analytics:** period/date and exact source-category filters, filtered downtime metrics, charts, and source event inspection.
+- **Anomaly Detection:** robust and Isolation Forest flags, consensus counts, scores, timeline, shift inspection, and feature deviations.
+- **Improvement Opportunities:** ranked evidence, hypotheses, validation considerations, validation plans, and deterministic what-if controls.
+- **AI Agent Chat:** live read-only multi-tool Agent answers, evidence, limitations, and optional execution details retained in active-session history.
+
+The application calculates from SQLite and caches section results, so stale report files do not become dashboard evidence. It reports missing/stale reports and model artifacts with recovery commands. The Stage 4 artifact is never loaded from an untrusted location; cached deterministic scoring remains available when the artifact is absent.
+
+### Agent chat configuration
+
+The four deterministic dashboard sections work without an API key. Live chat requires `OPENAI_API_KEY` in the environment or local `.env`. Model and bounded turn/tool limits can be selected in the chat configuration panel without displaying the credential. When the key is absent, the chat input is disabled and no mock answer is presented as live AI.
+
+Live API behavior remains pending because no paid-call approval was provided. The existing protected smoke test still requires explicit confirmation:
+
+```bash
+python scripts/live_agent_smoke_test.py --confirm-paid-call
+```
+
+### Recovery guidance
+
+| Condition | Recovery |
+|---|---|
+| Raw CSVs missing | Run `manufacturing-download-data` |
+| SQLite missing or invalid | Run `manufacturing-stage1` |
+| Analytics reports missing/stale | Run `manufacturing-stage2` |
+| Model/anomaly artifacts missing/stale | Run `manufacturing-stage4` |
+| Innovation backlog missing/stale | Run `manufacturing-stage5` |
+| Cross-stage mismatch | Run `manufacturing-verify`, then regenerate the indicated upstream stage |
+| API key unavailable | Continue using deterministic dashboards; configure `.env` only when live chat is needed |
+
+### Future hosting
+
+No deployment was performed. A future private host should install the project, mount or generate the SQLite database, run `streamlit_app.py`, configure `OPENAI_API_KEY` only in the host secret manager, and preserve repository privacy. Raw data, SQLite, `.env`, model artifacts, and credentials must not be committed. Authentication, HTTPS, resource limits, backup policy, and multi-user testing remain hosting prerequisites.
+
+See [docs/architecture.md](docs/architecture.md) for the complete six-stage data flow and trust boundaries.
+
 ## Verified real-data findings
 
 | Metric | Before LSS | After LSS | Observed relative change |
@@ -430,7 +491,7 @@ Foreign keys, checks, uniqueness constraints, and query indexes enforce basic in
 python -m pytest
 ```
 
-Tests use temporary, clearly synthetic fixtures. They cover Stages 1–4 plus Stage 5 opportunity discovery, evidence traceability, hypothetical scenarios, deterministic ranking and sensitivity, missing categories, fact/hypothesis separation, validation plans, JSON consistency, tool validation, and mocked Agent selection without a paid API call.
+Tests use temporary, clearly synthetic fixtures. They cover Stages 1–5 plus Streamlit startup and navigation, filters, KPI agreement, anomaly and innovation consistency, deterministic scenarios, missing credentials/data/artifacts, mocked Agent integration, and end-to-end verification. Streamlit tests use the official `AppTest` utility; the local delivery check separately verifies the real 105-shift database.
 
 See [PROGRESS.md](PROGRESS.md) for status and limitations.
 

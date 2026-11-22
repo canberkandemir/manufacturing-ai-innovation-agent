@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "manufacturing-ai-innovation-agent"
-version = "0.5.0"
-description = "Evidence-based manufacturing analytics, anomaly detection, and improvement hypothesis generation."
+version = "0.6.0"
+description = "Integrated manufacturing analytics, anomaly detection, innovation, and Streamlit decision support."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
@@ -18,6 +18,7 @@ dependencies = [
   "pydantic>=2.11,<3",
   "python-dotenv>=1,<2",
   "scikit-learn>=1.5,<2",
+  "streamlit>=1.50,<2",
 ]
 
 [project.optional-dependencies]
@@ -33,6 +34,7 @@ manufacturing-stage2 = "manufacturing_ai.analytics_cli:main"
 manufacturing-agent = "manufacturing_ai.agent_cli:main"
 manufacturing-stage4 = "manufacturing_ai.ml_cli:main"
 manufacturing-stage5 = "manufacturing_ai.innovation_cli:main"
+manufacturing-verify = "manufacturing_ai.integration_cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

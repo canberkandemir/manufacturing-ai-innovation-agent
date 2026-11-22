@@ -1,6 +1,6 @@
 # Project Progress
 
-Last updated: 2026-11-22
+Last updated: 2026-11-23
 
 ## Completed
 
@@ -81,6 +81,20 @@ Last updated: 2026-11-22
 - Generated the real-data Innovation report, 11-proposal JSON backlog, CSV backlog, and validation plans.
 - Documented the evidence contract, opportunity rules, scenarios, ranking, and validation methodology.
 
+### Stage 6 — Dashboard, Integration & Final Delivery
+
+- Added a polished local Streamlit application with responsive navigation and consistent styling.
+- Added Manufacturing Overview, Production Analytics, Anomaly Detection, Improvement Opportunities, and AI Agent Chat sections.
+- Reused Stage 2 analytics, Stage 4 anomaly detection, Stage 5 innovation functions, and the existing Agent service without duplicating formulas.
+- Added period, date, stop type, stop reason, and stop location filters with useful empty states.
+- Added KPI cards, OEE trends, before/after comparisons, Pareto and location charts, source-event inspection, anomaly timelines, shift-level deviations, ranked ideas, scenarios, and validation plans.
+- Added active-session chat history, configurable model/limits, optional tool-execution details, and a truthful missing-key state that never presents mocked output as live AI.
+- Added read-only SQLite validation, integrity/table/count checks, stale/missing artifact status, recovery instructions, and data-source attribution.
+- Added cached dashboard integration functions to avoid repeated work across ordinary Streamlit reruns.
+- Added a read-only `manufacturing-verify` command that checks cross-stage database, analytics, anomaly, innovation, Agent-tool, and report consistency.
+- Added local Streamlit theme/configuration and final six-stage architecture documentation.
+- Added reproducible Streamlit `AppTest` coverage using only synthetic database fixtures.
+
 ## Verification
 
 - Repository inspection: no pre-existing project files or `AGENTS.md`; Git repository initially had no commits.
@@ -94,6 +108,7 @@ Last updated: 2026-11-22
 - Stage 3 full suite: 26 tests passed with deprecation warnings treated as errors.
 - Stage 4 full suite: 35 tests passed with warnings treated as errors.
 - Stage 5 full suite: 44 tests passed with warnings treated as errors.
+- Stage 6 final suite: 54 tests passed with warnings treated as errors.
 - Downloader idempotency: first run downloaded and verified four files; second run skipped four already-valid files.
 - Real pipeline: 105 accepted OEE shifts, 1,175 accepted downtime events, zero rejected business records, and zero duplicate business records.
 - Source padding: 2,485 completely blank rows identified and ignored while preserving raw files.
@@ -118,6 +133,11 @@ Last updated: 2026-11-22
 - Automation failure accounted for 155 unplanned events and 2,196.1 minutes; mechanical failure accounted for 124 events and 2,269.0 minutes.
 - Nine consensus anomaly shifts were retained as higher-priority investigation candidates without treating them as confirmed failures.
 - Offline mocked Agent execution selected the Innovation tool and returned separately typed observations and hypotheses without an API request.
+- Streamlit `AppTest` verified startup, five navigation sections, filters, KPI agreement, anomaly output, innovation scenarios, missing credentials, missing data, error recovery, and mocked Agent integration.
+- Real local application launched successfully and returned HTTP 200 with `/_stcore/health = ok`.
+- Visible local-browser verification confirmed the real overview rendered 105 shifts, 1,175 events, 61.2% average reported OEE, and all primary charts.
+- `manufacturing-verify` passed all available consistency checks for the real database and generated reports.
+- Live OpenAI API verification remains pending because no API key/paid-call approval was available; no paid request was made.
 
 ## Stage 2 observed findings
 
@@ -163,13 +183,20 @@ These are descriptive, observational differences. They do not demonstrate a caus
 - Scenario minutes assume proportional reduction of the historical category total and do not predict future performance.
 - Validation success thresholds require owner input because no intervention target, safety tolerance, or business cost data is available.
 - The current data cannot establish whether planned no-schedule time is avoidable or operationally desirable.
+- Streamlit is verified for local single-process use; multi-user concurrency, authentication, load, and hosted persistence are not production-tested.
+- Dashboard chat history is session-local and not supplied as persistent model conversation context; each live answer is independently grounded through current tools.
+- Cached anomaly and innovation calculations are invalidated by Streamlit input/cache state, but external database replacement may require clearing the application cache or restarting.
+- The dashboard does not require loading the joblib artifact; it uses cached deterministic model fitting, while trusted artifact loading remains available in Stage 4 APIs.
+- Live Agent model behavior, latency, access, and cost are not validated without an explicitly approved paid API call.
 
-## Remaining before Stage 6
+## Recommended post-project improvements
 
 1. Run the guarded live smoke test only after the user explicitly approves a paid request and configures a valid key.
 2. Evaluate live answers against `evals/stage3_scenarios.json` before production use.
 3. Review anomaly flags and improvement hypotheses with manufacturing, safety, quality, and planning owners.
 4. Define intervention-specific targets, guardrails, cost inputs, and approved experimental designs before operational trials.
-5. Do not begin the dashboard, final integration, or deployment work without explicit Stage 6 instruction.
+5. Add private-host authentication, secret management, durable data preparation, monitoring, and load testing before deployment.
+6. Run the protected live Agent smoke test only after explicit paid-call approval and valid credentials.
+7. Add persistent, privacy-reviewed conversation storage only if a future product requirement justifies it.
 
-Stage 5 is complete and reproducible offline. Stage 6 has not started and requires explicit user instruction.
+All six planned stages are implemented and reproducible locally. Live Agent API verification and external deployment are explicitly pending and were not claimed as complete.

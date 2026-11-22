@@ -29,6 +29,8 @@ This report contains unsupervised signals for investigation. Flags are not confi
 
 ## Most anomalous shifts
 
+The table export contains scores, flags, feature values, and a structured deviation explanation for every shift; the ten highest-priority records are summarized here.
+
 ### 2026-03-11 (after_lss, shift ID 90)
 
 - Reported OEE: 0.390794
