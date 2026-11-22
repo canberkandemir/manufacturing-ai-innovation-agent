@@ -58,7 +58,8 @@ def synthetic_raw_dir(tmp_path: Path) -> Path:
 def analytics_database(tmp_path: Path) -> Path:
     """Small controlled Stage 2 database; all records are synthetic."""
     path = tmp_path / "analytics.sqlite"
-    with sqlite3.connect(path) as connection:
+    connection = sqlite3.connect(path)
+    try:
         connection.executescript(SCHEMA)
         sources = [
             (1, "oee_before.csv", "oee", "before_lss"),
@@ -104,5 +105,8 @@ def analytics_database(tmp_path: Path) -> Path:
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             downtime_rows,
         )
+        connection.commit()
+    finally:
+        connection.close()
     return path
 

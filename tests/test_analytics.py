@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 import pandas as pd
@@ -54,8 +55,9 @@ def test_filters_empty_data_and_zero_denominators(analytics_database: Path) -> N
     assert empty["downtime"]["duration_minutes_per_shift"] is None
     assert empty["production_quantities"]["quantity_weighted_quality"] is None
 
-    with sqlite3.connect(analytics_database) as connection:
+    with closing(sqlite3.connect(analytics_database)) as connection:
         connection.execute("UPDATE oee_shift_records SET good_quantity = 0, total_quantity = 0")
+        connection.commit()
     zero_quantity = get_kpi_summary(analytics_database)
     assert zero_quantity["production_quantities"]["quantity_weighted_quality"] is None
 
@@ -98,7 +100,7 @@ def test_trends_and_json_outputs_match_independent_sql(
     generated = run_stage2_analytics(analytics_database, output)
     summary = json.loads(Path(generated["summary"]).read_text(encoding="utf-8"))
 
-    with sqlite3.connect(analytics_database) as connection:
+    with closing(sqlite3.connect(analytics_database)) as connection:
         expected = pd.read_sql_query(
             "SELECT period, COUNT(*) shifts, AVG(oee) average_oee "
             "FROM oee_shift_records GROUP BY period ORDER BY period",

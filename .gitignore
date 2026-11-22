@@ -14,9 +14,11 @@ dist/
 # Real manufacturing data and generated artifacts stay local.
 data/raw/*.csv
 data/processed/*
+data/models/*
 reports/*.json
 !reports/analytics_summary.json
 !data/raw/.gitkeep
 !data/processed/.gitkeep
+!data/models/.gitkeep
 !reports/.gitkeep
 

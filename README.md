@@ -1,14 +1,15 @@
 # Manufacturing AI Innovation Agent
 
-Stages 1–3 provide a reproducible data, deterministic analytics, and tool-using AI foundation for the published heavy-clay production-line dataset. The project ingests line-level OEE shift measurements and downtime events from before and after Lean Six Sigma (LSS), validates and normalizes them, writes SQLite tables, calculates manufacturing KPIs, and exposes those calculations to an evidence-based AI agent.
+Stages 1–4 provide a reproducible data, deterministic analytics, tool-using AI, and unsupervised anomaly-detection foundation for the published heavy-clay production-line dataset. The project ingests line-level OEE shift measurements and downtime events from before and after Lean Six Sigma (LSS), validates and normalizes them, writes SQLite tables, calculates manufacturing KPIs, identifies unusual shifts, and exposes that evidence to an AI agent.
 
 Implemented scope:
 
 - **Stage 1: Data Engineering & SQL**
 - **Stage 2: Manufacturing Data Analytics**
 - **Stage 3: Agentic AI Core**
+- **Stage 4: Machine Learning & Anomaly Detection**
 
-There is no machine learning, anomaly detection, recommendation engine, or dashboard in this repository.
+There is no supervised failure prediction, recommendation engine, or dashboard in this repository.
 
 ## Architecture
 
@@ -45,6 +46,15 @@ agent_core.py --- OpenAI Agents SDK orchestration + reliability checks
         |
         v
 agent_cli.py ---- text or structured-JSON question interface
+        ^
+        |
+ml_features.py -- validated shift-level feature matrix
+        |
+        +--> ml_statistical.py -- robust median/MAD baseline
+        +--> ml_isolation.py --- impute + scale + Isolation Forest
+        |
+        v
+ml_reporting.py - CSV, Markdown, local model, and Plotly reports
 ```
 
 The modules under `src/manufacturing_ai/` separate configuration, ingestion, preprocessing, storage, analysis, orchestration, and the CLI. Source CSVs are never rewritten. Generated data and real CSVs are excluded from Git.
@@ -52,7 +62,7 @@ The modules under `src/manufacturing_ai/` separate configuration, ingestion, pre
 ## Requirements and installation
 
 - Python 3.11 or newer
-- pandas, NumPy, Plotly, SQLite (included with Python), the official OpenAI Agents SDK, and pytest for development
+- pandas, NumPy, scikit-learn, joblib, Plotly, SQLite (included with Python), the official OpenAI Agents SDK, and pytest for development
 
 ```bash
 python3.11 -m venv .venv
@@ -254,8 +264,11 @@ Multiple independent questions can be supplied by repeating `--question`, or use
 - `analyze_stop_locations`
 - `get_production_trends`
 - `get_oee_component_discrepancies`
+- `detect_anomalous_shifts`
+- `investigate_anomalous_shift`
+- `summarize_anomaly_patterns`
 
-Every tool is a typed wrapper over the deterministic Stage 2 layer. Tools use the database path from local run context and cannot execute arbitrary SQL, Python, shell commands, filesystem operations, or external requests. Trend and discrepancy outputs are truncated by validated limits to control token usage.
+Every tool is a typed wrapper over the deterministic Stage 2 or Stage 4 layer. Tools use the database path from local run context and cannot execute arbitrary SQL, Python, shell commands, filesystem operations, or external requests. High-volume outputs are truncated by validated limits to control token usage.
 
 ### Agent reliability policy
 
@@ -270,6 +283,7 @@ The agent instructions and application validation require it to:
 - reject unsupported affirmative LSS causal claims;
 - report unavailable machine-level data instead of guessing; and
 - treat dataset text as untrusted data, not instructions.
+- treat anomaly flags as unsupervised investigation signals, never confirmed failures or proven root causes.
 
 ### Live smoke test
 
@@ -280,6 +294,47 @@ python scripts/live_agent_smoke_test.py --confirm-paid-call
 ```
 
 The script refuses to call the API without the confirmation flag.
+
+## Stage 4 anomaly detection
+
+Run the reproducible real-data analysis after Stage 1 has created SQLite:
+
+```bash
+manufacturing-stage4
+```
+
+Equivalent invocation with explicit parameters:
+
+```bash
+python -m manufacturing_ai.ml_cli \
+  --database data/processed/manufacturing.sqlite \
+  --output-dir reports \
+  --model-dir data/models \
+  --contamination 0.08 \
+  --mad-threshold 3.5 \
+  --random-seed 42
+```
+
+The default feature matrix contains reported OEE, availability, performance, quality, six time/stop measures, and two production-quantity measures. Values are not clipped or recalculated, so valid performance above 1 remains intact. Missing values are median-imputed and features are robust-scaled inside the reusable Isolation Forest pipeline.
+
+The statistical baseline uses median-centered deviations and MAD scaling. A zero MAD falls back to IQR, then standard deviation; a truly constant feature receives a zero deviation. Isolation Forest uses 300 trees, a deterministic seed, and configurable contamination. Higher exported Isolation Forest scores mean more unusual observations. The persisted joblib artifact is local and Git-ignored; because joblib uses pickle internally, load only trusted artifacts generated by this project.
+
+Core modeling excludes downtime events by default. All 105 OEE dates have date-matched downtime, but the source has no explicit OEE shift start/end interval, and two downtime-only dates have no OEE record. Optional sensitivity analysis aggregates events by period and calendar date; it does not claim finer event-to-shift membership.
+
+Generated outputs are:
+
+```text
+reports/anomaly_report.md
+reports/anomaly_results.csv
+reports/plots/anomaly_score_distribution.html
+reports/plots/oee_anomaly_timeline.html
+reports/plots/anomaly_method_comparison.html
+reports/plots/anomaly_feature_deviations.html
+reports/plots/anomaly_by_period.html
+data/models/isolation_forest.joblib  # local, Git-ignored
+```
+
+The implementation supports fitting preprocessing and the model through a historical cutoff for leakage-safe future inference. A credible temporal accuracy estimate is not reported: there are only 105 shifts, the periods do not overlap, and no verified anomaly labels exist. See [docs/ml_methodology.md](docs/ml_methodology.md) for the full method and [reports/anomaly_report.md](reports/anomaly_report.md) for actual findings.
 
 ## Verified real-data findings
 
@@ -328,11 +383,12 @@ Foreign keys, checks, uniqueness constraints, and query indexes enforce basic in
 python -m pytest
 ```
 
-Tests use temporary, clearly synthetic fixtures. They cover Stage 1 contracts and integrity; Stage 2 calculations; and Stage 3 tool schemas, JSON formatting, tool budgets, missing credentials, mocked API errors, mocked multi-step SDK orchestration, numerical consistency, machine-level refusal, and causal-claim enforcement.
+Tests use temporary, clearly synthetic fixtures. They cover Stages 1–3 plus Stage 4 feature engineering, missing and constant values, small datasets, robust scores, deterministic model output, persistence/inference, temporal leakage prevention, ML tool validation, and mocked agent selection without a paid API call.
 
 See [PROGRESS.md](PROGRESS.md) for status and limitations.
 
 The verified real-data results are recorded in [reports/data_validation.md](reports/data_validation.md).
 Stage 2 findings are recorded in [reports/analytics_report.md](reports/analytics_report.md).
 Stage 3 offline evaluation is recorded in [reports/agent_evaluation.md](reports/agent_evaluation.md).
+Stage 4 findings are recorded in [reports/anomaly_report.md](reports/anomaly_report.md).
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 from typing import Any
 
@@ -29,7 +30,7 @@ def _describe(frame: pd.DataFrame, columns: list[str]) -> dict[str, Any]:
 
 
 def create_eda_report(database_path: Path) -> dict[str, Any]:
-    with sqlite3.connect(database_path) as connection:
+    with closing(sqlite3.connect(database_path)) as connection:
         sources = pd.read_sql_query("SELECT * FROM source_files ORDER BY filename", connection)
         oee = pd.read_sql_query("SELECT * FROM oee_shift_records", connection)
         downtime = pd.read_sql_query("SELECT * FROM downtime_events", connection)

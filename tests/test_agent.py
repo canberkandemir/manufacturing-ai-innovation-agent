@@ -27,6 +27,7 @@ from manufacturing_ai.agent_tools import (
     analyze_downtime_tool,
     analyze_stop_locations_tool,
     compare_lss_periods_tool,
+    detect_anomalous_shifts_tool,
     get_kpi_summary_tool,
 )
 
@@ -152,6 +153,25 @@ async def test_tool_call_budget_stops_additional_analysis(analytics_database: Pa
 
 
 @pytest.mark.asyncio
+async def test_ml_tool_schema_and_compact_output(analytics_database: Path) -> None:
+    ctx = _tool_context(analytics_database, "detect_anomalous_shifts")
+    output = await detect_anomalous_shifts_tool.on_invoke_tool(
+        ctx, '{"contamination":0.34,"max_results":2}'
+    )
+    payload = json.loads(output)
+    assert payload["ok"] is True
+    assert payload["tool"] == "detect_anomalous_shifts"
+    assert payload["data"]["selected_shift_count"] == 3
+    assert payload["data"]["returned_count"] <= 2
+    assert "not confirmed failures" in payload["data"]["interpretation"]
+
+    invalid = await detect_anomalous_shifts_tool.on_invoke_tool(
+        ctx, '{"contamination":0.9}'
+    )
+    assert "error" in invalid.casefold()
+
+
+@pytest.mark.asyncio
 async def test_tools_execute_stage2_functions_and_respect_classification(
     analytics_database: Path,
 ) -> None:
@@ -273,6 +293,34 @@ async def test_mocked_multi_step_orchestration_and_actual_tool_trace(
     assert result.usage["requests"] == 3
     assert [step.event for step in result.execution_steps].count("tool_completed") == 2
     assert "60 before versus 43 after" in result.answer.supporting_numerical_evidence[0]
+
+
+@pytest.mark.asyncio
+async def test_mocked_agent_selects_ml_tool_without_api_call(
+    analytics_database: Path,
+) -> None:
+    model = SequenceModel(
+        [
+            [_tool_call("detect_anomalous_shifts", {"contamination": 0.34}, 1)],
+            [
+                _final_message(
+                    _answer(
+                        direct_answer="One or more shifts carry unsupervised anomaly signals for investigation.",
+                        limitations_and_uncertainty=[
+                            "The flags are not confirmed failures or proven root causes."
+                        ],
+                    ),
+                    2,
+                )
+            ],
+        ]
+    )
+    result = await ManufacturingAgentService(
+        _settings(analytics_database), model_override=model
+    ).ask("Find unusual manufacturing shifts.")
+    assert result.answer.tools_used == ["detect_anomalous_shifts"]
+    assert result.usage["tool_calls"] == 1
+    assert model.calls == 2
 
 
 @pytest.mark.asyncio

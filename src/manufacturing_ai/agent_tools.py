@@ -1,4 +1,4 @@
-"""Validated OpenAI Agents SDK tools backed only by Stage 2 analytics."""
+"""Validated SDK tools backed by deterministic analytics and Stage 4 ML."""
 
 from __future__ import annotations
 
@@ -17,6 +17,11 @@ from .analytics import (
     get_production_trends as calculate_production_trends,
 )
 from .agent_models import AnalyticsAgentContext, json_compatible
+from .ml_analysis import (
+    investigate_anomalous_shift as calculate_anomaly_investigation,
+    run_anomaly_detection,
+    summarize_anomaly_results,
+)
 
 
 Period = Literal["before_lss", "after_lss"]
@@ -227,6 +232,109 @@ def get_oee_component_discrepancies_tool(
     return _tool_result(ctx, "get_oee_component_discrepancies", compact)
 
 
+@function_tool(name_override="detect_anomalous_shifts")
+def detect_anomalous_shifts_tool(
+    ctx: RunContextWrapper[AnalyticsAgentContext],
+    period: Period | None = None,
+    start_date: ISODate | None = None,
+    end_date: ISODate | None = None,
+    contamination: Annotated[float, Field(gt=0, le=0.5)] = 0.08,
+    mad_threshold: Annotated[float, Field(gt=0, le=20)] = 3.5,
+    include_date_aligned_downtime: bool = False,
+    max_results: Annotated[int, Field(ge=1, le=30)] = 10,
+) -> str:
+    """Detect unusual line-level OEE shifts with robust and Isolation Forest signals.
+
+    Returns compact ranked evidence. Flags are unsupervised investigation signals,
+    not confirmed failures. Downtime features use calendar-date alignment only.
+    """
+    ctx.context.consume_tool_call("detect_anomalous_shifts")
+    dataset, _baseline, bundle, results = run_anomaly_detection(
+        ctx.context.database_path,
+        contamination=contamination,
+        mad_threshold=mad_threshold,
+        include_downtime=include_date_aligned_downtime,
+        period=period,
+        start_date=start_date,
+        end_date=end_date,
+    )
+    flagged = results[results["any_method_anomaly"]].sort_values(
+        ["method_count", "isolation_forest_anomaly_score", "statistical_anomaly_score"],
+        ascending=False,
+    )
+    records = []
+    for _, row in flagged.head(max_results).iterrows():
+        records.append(
+            {
+                "oee_shift_id": int(row["oee_shift_id"]),
+                "period": row["period"],
+                "shift_date": row["shift_date"],
+                "reported_oee": float(row["oee"]),
+                "robust_score": float(row["statistical_anomaly_score"]),
+                "robust_flag": bool(row["statistical_anomaly"]),
+                "isolation_forest_score": float(row["isolation_forest_anomaly_score"]),
+                "isolation_forest_flag": bool(row["isolation_forest_anomaly"]),
+                "consensus": bool(row["consensus_anomaly"]),
+                "flagged_features": list(row["statistical_flagged_features"]),
+            }
+        )
+    data = {
+        "selected_shift_count": len(results),
+        "flagged_by_either_count": int(results["any_method_anomaly"].sum()),
+        "returned_count": len(records),
+        "truncated": len(flagged) > max_results,
+        "records": records,
+        "model": {"contamination": bundle.contamination, "random_seed": bundle.random_seed},
+        "feature_metadata": dataset.metadata,
+        "interpretation": "Unsupervised signals for investigation, not confirmed failures or root causes.",
+    }
+    return _tool_result(ctx, "detect_anomalous_shifts", data)
+
+
+@function_tool(name_override="investigate_anomalous_shift")
+def investigate_anomalous_shift_tool(
+    ctx: RunContextWrapper[AnalyticsAgentContext],
+    shift_date: ISODate,
+    period: Period | None = None,
+    contamination: Annotated[float, Field(gt=0, le=0.5)] = 0.08,
+    mad_threshold: Annotated[float, Field(gt=0, le=20)] = 3.5,
+    include_date_aligned_downtime: bool = False,
+) -> str:
+    """Investigate one shift using observed features and numerical deviations."""
+    ctx.context.consume_tool_call("investigate_anomalous_shift")
+    result = calculate_anomaly_investigation(
+        ctx.context.database_path,
+        shift_date=shift_date,
+        period=period,
+        contamination=contamination,
+        mad_threshold=mad_threshold,
+        include_downtime=include_date_aligned_downtime,
+    )
+    return _tool_result(ctx, "investigate_anomalous_shift", result)
+
+
+@function_tool(name_override="summarize_anomaly_patterns")
+def summarize_anomaly_patterns_tool(
+    ctx: RunContextWrapper[AnalyticsAgentContext],
+    period: Period | None = None,
+    contamination: Annotated[float, Field(gt=0, le=0.5)] = 0.08,
+    mad_threshold: Annotated[float, Field(gt=0, le=20)] = 3.5,
+) -> str:
+    """Summarize anomaly counts, method agreement, periods, and top shifts."""
+    ctx.context.consume_tool_call("summarize_anomaly_patterns")
+    dataset, _baseline, bundle, results = run_anomaly_detection(
+        ctx.context.database_path,
+        contamination=contamination,
+        mad_threshold=mad_threshold,
+        period=period,
+    )
+    return _tool_result(
+        ctx,
+        "summarize_anomaly_patterns",
+        summarize_anomaly_results(dataset, bundle, results),
+    )
+
+
 ANALYTICS_TOOLS = [
     get_kpi_summary_tool,
     analyze_downtime_tool,
@@ -234,4 +342,7 @@ ANALYTICS_TOOLS = [
     analyze_stop_locations_tool,
     get_production_trends_tool,
     get_oee_component_discrepancies_tool,
+    detect_anomalous_shifts_tool,
+    investigate_anomalous_shift_tool,
+    summarize_anomaly_patterns_tool,
 ]

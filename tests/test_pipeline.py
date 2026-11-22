@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 from manufacturing_ai.config import PipelinePaths
@@ -18,7 +19,7 @@ def test_pipeline_database_integrity_and_report(
     assert result["database"] == str(database)
     assert database.is_file()
     assert report.is_file()
-    with sqlite3.connect(database) as connection:
+    with closing(sqlite3.connect(database)) as connection:
         assert connection.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
         assert connection.execute("PRAGMA foreign_key_check").fetchall() == []
         assert connection.execute("SELECT COUNT(*) FROM source_files").fetchone()[0] == 4

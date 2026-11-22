@@ -52,6 +52,21 @@ Last updated: 2026-11-22
 - Added six evaluation scenarios and offline mocked-runner tests.
 - Documented agent architecture, security, tools, examples, reliability rules, and live-test procedure.
 
+### Stage 4 — Machine Learning & Anomaly Detection
+
+- Audited real feature availability and confirmed the unit is one line-level OEE record per period/date, not machine telemetry.
+- Added a reusable shift feature layer preserving all source-reported values, including performance above 1.
+- Kept downtime out of the default feature set; added an explicitly limited period/date aggregation for sensitivity analysis.
+- Implemented a median/MAD robust baseline with IQR, standard-deviation, and constant-feature fallbacks.
+- Implemented deterministic median imputation, robust scaling, and 300-tree Isolation Forest training/inference.
+- Added configurable contamination, seed, and temporal training cutoff without fitting preprocessing on future records.
+- Added atomic trusted-local joblib model persistence; model artifacts remain Git-ignored.
+- Added method agreement, anomaly ranking, seed stability, contamination sensitivity, feature-selection sensitivity, and period comparisons.
+- Added structured shift investigations that describe observed deviations without assigning failures or root causes.
+- Added three validated, read-only Agent tools while preserving all six Stage 3 analytics tools.
+- Added five interactive plots, a 105-row anomaly result table, an actual-data Markdown report, and ML methodology documentation.
+- Added synthetic regression coverage for feature engineering, missing/constant/small data, reproducibility, scores, persistence, leakage prevention, tool schemas, and mocked Agent orchestration.
+
 ## Verification
 
 - Repository inspection: no pre-existing project files or `AGENTS.md`; Git repository initially had no commits.
@@ -63,6 +78,7 @@ Last updated: 2026-11-22
 - Stage 1 checkpoint: 10 tests passed with deprecation warnings treated as errors.
 - Stage 2 checkpoint: 16 tests passed with deprecation warnings treated as errors.
 - Stage 3 full suite: 26 tests passed with deprecation warnings treated as errors.
+- Stage 4 full suite: 35 tests passed with warnings treated as errors.
 - Downloader idempotency: first run downloaded and verified four files; second run skipped four already-valid files.
 - Real pipeline: 105 accepted OEE shifts, 1,175 accepted downtime events, zero rejected business records, and zero duplicate business records.
 - Source padding: 2,485 completely blank rows identified and ignored while preserving raw files.
@@ -75,6 +91,12 @@ Last updated: 2026-11-22
 - Mocked SDK execution performed function calls, multi-turn orchestration, structured-output parsing, hooks, and tool attribution without an API request.
 - `OPENAI_API_KEY` was absent; no live or paid API request was made.
 - CLI missing-key behavior was verified to fail before model execution with setup guidance.
+- Real Stage 4 run used 105 OEE shifts, 12 core source features, contamination 0.08, MAD threshold 3.5, and seed 42.
+- Robust baseline flagged 28 shifts; Isolation Forest flagged 9; all 9 model flags were also robust flags (Jaccard 0.3214).
+- Method score-rank correlation was 0.8842; three-seed mean rank correlation was 0.9914 and mean flag Jaccard was 0.8000.
+- Isolation Forest contamination sensitivity was 6, 9, and 11 flags at contamination 0.05, 0.08, and 0.10 respectively.
+- All 105 OEE dates matched period/date downtime aggregates; two downtime-only dates were excluded. Core-vs-downtime feature flag Jaccard was 0.6364.
+- Offline mocked Agent execution selected the new anomaly tool and returned structured output without an API request.
 
 ## Stage 2 observed findings
 
@@ -108,12 +130,20 @@ These are descriptive, observational differences. They do not demonstrate a caus
 - Offline tests use deterministic mocked model responses; they validate orchestration and tools, not live-model reasoning quality.
 - The causal-claim validator targets explicit affirmative wording and complements, rather than replaces, strong agent instructions.
 - Agent conversations are independent unless the caller manages question history externally; no persistent conversation store is implemented.
+- Only 105 shifts are available and no verified anomaly/failure labels exist; supervised evaluation metrics are neither valid nor reported.
+- Several core features are correlated representations of production performance and may amplify a shared operating pattern.
+- Calendar-date downtime alignment is available, but explicit OEE shift start/end timestamps are absent; event-to-subshift membership is not proven.
+- Isolation Forest contamination sets an expected outlier fraction and materially affects flag counts.
+- Robust-baseline multiple-feature flags are descriptive deviations, not formal root-cause or failure tests.
+- Periods are non-overlapping, so period-specific flag counts may reflect distribution shift or unmeasured conditions.
+- Persisted joblib artifacts use pickle internally and must only be loaded from trusted project output.
 
-## Remaining before Stage 4
+## Remaining before Stage 5
 
 1. Run the guarded live smoke test only after the user explicitly approves a paid request and configures a valid key.
 2. Evaluate live answers against `evals/stage3_scenarios.json` before production use.
-3. Preserve the deterministic analytics tools as the evidence layer for future ML integration.
-4. Add anomaly detection only after explicit Stage 4 instruction.
+3. Review flagged shifts with manufacturing subject-matter experts and, if possible, establish validated anomaly labels.
+4. Preserve anomaly uncertainty and temporal-alignment limitations in any future recommendation workflow.
+5. Do not begin the Innovation & Recommendation Engine without explicit Stage 5 instruction.
 
-Stage 3 is complete offline. Stage 4 has not started and requires explicit user instruction.
+Stage 4 is complete and reproducible offline. Stage 5 has not started and requires explicit user instruction.
