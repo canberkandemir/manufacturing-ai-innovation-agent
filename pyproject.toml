@@ -4,24 +4,31 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "manufacturing-ai-innovation-agent"
-version = "0.2.0"
-description = "Data engineering and deterministic analytics for line-level manufacturing OEE and downtime data."
+version = "0.3.0"
+description = "Data engineering, deterministic analytics, and a tool-using AI agent for line-level manufacturing data."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
   "certifi>=2024.7.4",
   "numpy>=1.26,<3",
+  "openai-agents>=0.25,<1",
   "pandas>=2.1,<3",
   "plotly>=6,<7",
+  "pydantic>=2.11,<3",
+  "python-dotenv>=1,<2",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<10"]
+dev = [
+  "pytest>=8,<10",
+  "pytest-asyncio>=0.24,<2",
+]
 
 [project.scripts]
 manufacturing-stage1 = "manufacturing_ai.cli:main"
 manufacturing-download-data = "manufacturing_ai.download:main"
 manufacturing-stage2 = "manufacturing_ai.analytics_cli:main"
+manufacturing-agent = "manufacturing_ai.agent_cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -30,4 +37,5 @@ where = ["src"]
 addopts = "-q"
 testpaths = ["tests"]
 pythonpath = ["src"]
+asyncio_default_fixture_loop_scope = "function"
 

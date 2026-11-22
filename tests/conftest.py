@@ -92,8 +92,8 @@ def analytics_database(tmp_path: Path) -> Path:
         downtime_rows = [
             (3, 2, "before_lss", "2025-01-01", "P1", "FAILURE", "JAM", "Unplanned", "A", None, "2025-01-01 08:00:00", "2025-01-01 08:10:00", 10),
             (3, 3, "before_lss", "2025-01-01", "P1", "OPERATIONAL", "CLEANING", "Planned - Included in OEE", "B", None, "2025-01-01 09:00:00", "2025-01-01 09:20:00", 20),
-            (3, 4, "before_lss", "2025-01-02", "P2", "OPERATIONAL", "NO SCHEDULE", "Planned - Not included in OEE", "B", None, "2025-01-02 10:00:00", "2025-01-02 10:30:00", 30),
-            (4, 2, "after_lss", "2025-02-01", "P1", "FAILURE", "JAM", "Unplanned", "A", None, "2025-02-01 08:00:00", "2025-02-01 08:12:00", 12),
+            (3, 4, "before_lss", "2025-01-02", "P2", "OPERATIONAL", "NO PRODUCTION SCHEDULE", "Planned - Not included in OEE", "B", None, "2025-01-02 10:00:00", "2025-01-02 10:30:00", 30),
+            (4, 2, "after_lss", "2025-02-01", "P1", "FAILURE", "JAM", "Unplanned", "A", None, "2025-02-01 08:00:00", "2025-02-01 08:35:00", 35),
             (4, 3, "after_lss", "2025-02-01", "P1", "OPERATIONAL", "CLEANING", "Planned - Included in OEE", "A", None, "2025-02-01 09:00:00", "2025-02-01 09:08:00", 8),
         ]
         connection.executemany(

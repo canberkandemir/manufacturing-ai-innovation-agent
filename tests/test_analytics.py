@@ -34,8 +34,8 @@ def test_downtime_aggregation_pareto_and_source_stop_types(
     analytics_database: Path,
 ) -> None:
     locations = analyze_stop_locations(analytics_database)
-    assert locations["records"][0]["stop_location"] == "B"
-    assert locations["records"][0]["total_duration_minutes"] == 50
+    assert locations["records"][0]["stop_location"] == "A"
+    assert locations["records"][0]["total_duration_minutes"] == 53
     assert locations["records"][-1]["cumulative_duration_percentage"] == 100
 
     stop_types = analyze_downtime(analytics_database, group_by="stop_type")
@@ -61,7 +61,7 @@ def test_filters_empty_data_and_zero_denominators(analytics_database: Path) -> N
 
     filtered = get_kpi_summary(analytics_database, stop_location="A")
     assert filtered["downtime"]["event_count"] == 3
-    assert filtered["downtime"]["total_duration_minutes"] == 30
+    assert filtered["downtime"]["total_duration_minutes"] == 53
 
 
 def test_lss_comparison_uses_normalized_metrics(analytics_database: Path) -> None:
@@ -70,7 +70,9 @@ def test_lss_comparison_uses_normalized_metrics(analytics_database: Path) -> Non
     assert rows["average_reported_oee"]["before_lss"] == 0.6
     assert rows["average_reported_oee"]["after_lss"] == 0.792
     assert rows["downtime_minutes_per_shift"]["before_lss"] == 30
-    assert rows["downtime_minutes_per_shift"]["after_lss"] == 20
+    assert rows["total_downtime_minutes"]["before_lss"] == 60
+    assert rows["total_downtime_minutes"]["after_lss"] == 43
+    assert rows["downtime_minutes_per_shift"]["after_lss"] == 43
     assert rows["downtime_events_per_shift"]["before_lss"] == 1.5
     assert rows["downtime_events_per_shift"]["after_lss"] == 2
 

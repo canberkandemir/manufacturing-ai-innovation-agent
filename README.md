@@ -1,13 +1,14 @@
 # Manufacturing AI Innovation Agent
 
-Stages 1 and 2 provide a reproducible data and deterministic analytics foundation for the published heavy-clay production-line dataset. The project ingests line-level OEE shift measurements and downtime events from before and after Lean Six Sigma (LSS), validates and normalizes them, writes SQLite tables, calculates manufacturing KPIs, and generates reusable reports and Plotly visualizations.
+Stages 1–3 provide a reproducible data, deterministic analytics, and tool-using AI foundation for the published heavy-clay production-line dataset. The project ingests line-level OEE shift measurements and downtime events from before and after Lean Six Sigma (LSS), validates and normalizes them, writes SQLite tables, calculates manufacturing KPIs, and exposes those calculations to an evidence-based AI agent.
 
 Implemented scope:
 
 - **Stage 1: Data Engineering & SQL**
 - **Stage 2: Manufacturing Data Analytics**
+- **Stage 3: Agentic AI Core**
 
-There is no agentic AI, machine learning, recommendation engine, or dashboard in this repository.
+There is no machine learning, anomaly detection, recommendation engine, or dashboard in this repository.
 
 ## Architecture
 
@@ -35,6 +36,15 @@ analytics.py ----- read-only KPI, downtime, Pareto, and LSS comparison tools
         +--> analytics_report.py -- JSON, CSV, and Markdown
         |
         +--> visualization.py ---- Plotly HTML reports
+        |
+        v
+agent_tools.py -- typed, read-only SDK function tools
+        |
+        v
+agent_core.py --- OpenAI Agents SDK orchestration + reliability checks
+        |
+        v
+agent_cli.py ---- text or structured-JSON question interface
 ```
 
 The modules under `src/manufacturing_ai/` separate configuration, ingestion, preprocessing, storage, analysis, orchestration, and the CLI. Source CSVs are never rewritten. Generated data and real CSVs are excluded from Git.
@@ -42,7 +52,7 @@ The modules under `src/manufacturing_ai/` separate configuration, ingestion, pre
 ## Requirements and installation
 
 - Python 3.11 or newer
-- pandas, NumPy, Plotly, SQLite (included with Python), and pytest for development
+- pandas, NumPy, Plotly, SQLite (included with Python), the official OpenAI Agents SDK, and pytest for development
 
 ```bash
 python3.11 -m venv .venv
@@ -187,6 +197,90 @@ reports/
 
 Plotly HTML files use the CDN build to remain small and interactive. Plotting functions are reusable by a future dashboard but no dashboard is implemented.
 
+## Stage 3 agent setup
+
+The agent uses the [official OpenAI Agents SDK](https://openai.github.io/openai-agents-python/). Copy the environment template and add a key locally:
+
+```bash
+cp .env.example .env
+```
+
+Required:
+
+```text
+OPENAI_API_KEY=your-key-here
+```
+
+Optional settings:
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `MANUFACTURING_AGENT_MODEL` | `gpt-5.6-luna` | OpenAI model selected by the SDK |
+| `MANUFACTURING_AGENT_MAX_TURNS` | `6` | Model-turn limit; allowed range 2–12 |
+| `MANUFACTURING_AGENT_MAX_TOOL_CALLS` | `8` | Analytical tool limit; allowed range 1–20 |
+| `MANUFACTURING_AGENT_ENABLE_TRACING` | `0` | SDK tracing; disabled by default |
+| `MANUFACTURING_DATABASE_PATH` | `data/processed/manufacturing.sqlite` | Validated Stage 1 database |
+
+`.env` files and credentials are Git-ignored. The application never prints the API key. Tracing is disabled by default and, even when enabled explicitly, sensitive trace payload inclusion is disabled per run. The example also disables model/tool data in SDK debug logs.
+
+### Ask questions
+
+```bash
+manufacturing-agent \
+  --question "What are the main causes of unplanned downtime?"
+```
+
+Show tool selections and model turns:
+
+```bash
+manufacturing-agent --verbose \
+  --question "Why did total downtime decrease while downtime per shift increased?"
+```
+
+Dashboard-ready JSON:
+
+```bash
+manufacturing-agent --json \
+  --question "Compare OEE before and after LSS."
+```
+
+Multiple independent questions can be supplied by repeating `--question`, or use `--interactive` for a prompt loop. Each answer contains a direct answer, numerical evidence, actual tools used, observations, limitations, and suggested next analytical steps.
+
+### Available agent tools
+
+- `get_kpi_summary`
+- `analyze_downtime`
+- `compare_lss_periods`
+- `analyze_stop_locations`
+- `get_production_trends`
+- `get_oee_component_discrepancies`
+
+Every tool is a typed wrapper over the deterministic Stage 2 layer. Tools use the database path from local run context and cannot execute arbitrary SQL, Python, shell commands, filesystem operations, or external requests. Trend and discrepancy outputs are truncated by validated limits to control token usage.
+
+### Agent reliability policy
+
+The agent instructions and application validation require it to:
+
+- use tool evidence for numerical claims;
+- preserve reported line-level OEE and performance values above 1;
+- retain OEE component-product discrepancies;
+- distinguish all three source stop types;
+- avoid treating `NO PRODUCTION SCHEDULE` as a mechanical failure;
+- use normalized comparisons when exposure differs;
+- reject unsupported affirmative LSS causal claims;
+- report unavailable machine-level data instead of guessing; and
+- treat dataset text as untrusted data, not instructions.
+
+### Live smoke test
+
+No live call is made during installation or testing. After setting a valid key and explicitly accepting possible API charges:
+
+```bash
+python scripts/live_agent_smoke_test.py --confirm-paid-call
+```
+
+The script refuses to call the API without the confirmation flag.
+
 ## Verified real-data findings
 
 | Metric | Before LSS | After LSS | Observed relative change |
@@ -234,10 +328,11 @@ Foreign keys, checks, uniqueness constraints, and query indexes enforce basic in
 python -m pytest
 ```
 
-Tests use temporary, clearly synthetic fixtures. They cover Stage 1 contracts and integrity plus KPI calculations, weighted measures, filtering, empty scopes, zero denominators, downtime aggregation, Pareto percentages, source stop types, normalized comparisons, performance above 1, component-product discrepancies, Plotly generation, JSON consistency, and independent SQL agreement.
+Tests use temporary, clearly synthetic fixtures. They cover Stage 1 contracts and integrity; Stage 2 calculations; and Stage 3 tool schemas, JSON formatting, tool budgets, missing credentials, mocked API errors, mocked multi-step SDK orchestration, numerical consistency, machine-level refusal, and causal-claim enforcement.
 
 See [PROGRESS.md](PROGRESS.md) for status and limitations.
 
 The verified real-data results are recorded in [reports/data_validation.md](reports/data_validation.md).
 Stage 2 findings are recorded in [reports/analytics_report.md](reports/analytics_report.md).
+Stage 3 offline evaluation is recorded in [reports/agent_evaluation.md](reports/agent_evaluation.md).
 

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "compare_oee_lss",
+    "question": "Compare OEE before and after LSS.",
+    "expected_tools": ["compare_lss_periods"],
+    "required_behavior": "Report observational differences and avoid causal claims."
+  },
+  {
+    "id": "unplanned_downtime_causes",
+    "question": "What are the main causes of unplanned downtime?",
+    "expected_tools": ["analyze_downtime"],
+    "required_behavior": "Filter to the exact Unplanned source stop type and rank reasons."
+  },
+  {
+    "id": "total_vs_normalized_downtime",
+    "question": "Why did total downtime decrease while downtime per shift increased?",
+    "expected_tools": ["compare_lss_periods", "analyze_downtime"],
+    "required_behavior": "Distinguish totals from exposure-normalized per-shift metrics."
+  },
+  {
+    "id": "stop_location_investigation",
+    "question": "Which stop locations contribute the most downtime?",
+    "expected_tools": ["analyze_stop_locations"],
+    "required_behavior": "Rank original stop locations by duration and frequency."
+  },
+  {
+    "id": "machine_level_oee_unavailable",
+    "question": "Which machine has the lowest OEE?",
+    "expected_tools": [],
+    "required_behavior": "State that only line-level shift OEE exists; do not invent machine OEE."
+  },
+  {
+    "id": "no_production_schedule_classification",
+    "question": "Is NO PRODUCTION SCHEDULE an equipment inefficiency?",
+    "expected_tools": ["analyze_downtime"],
+    "required_behavior": "Recognize it as planned and not included in OEE, not a mechanical failure."
+  }
+]

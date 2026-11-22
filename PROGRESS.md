@@ -37,6 +37,21 @@ Last updated: 2026-11-22
 - Added a separate `manufacturing-stage2` CLI without changing Stage 1 commands.
 - Added Stage 2 analytics tests, including independent SQL agreement and JSON output checks.
 
+### Stage 3 — Agentic AI Core
+
+- Added the official OpenAI Agents SDK and strict Pydantic structured responses.
+- Added secure environment-based API key, model, database, tracing, turn-limit, and tool-limit configuration.
+- Added `.env.example`; all real `.env` variants remain ignored.
+- Exposed the six requested Stage 2 functions as typed read-only function tools.
+- Added compact JSON tool envelopes and truncation controls for high-volume trend/discrepancy results.
+- Added thread-safe per-run analytical tool-call budgets and SDK model-turn limits.
+- Added dynamic SDK orchestration with lifecycle traces for optional verbose CLI output.
+- Added post-run enforcement that rejects affirmative unsupported LSS causal claims.
+- Added text, structured JSON, repeated-question, and interactive CLI modes through `manufacturing-agent`.
+- Added a guarded live smoke-test script requiring explicit paid-call confirmation.
+- Added six evaluation scenarios and offline mocked-runner tests.
+- Documented agent architecture, security, tools, examples, reliability rules, and live-test procedure.
+
 ## Verification
 
 - Repository inspection: no pre-existing project files or `AGENTS.md`; Git repository initially had no commits.
@@ -46,7 +61,8 @@ Last updated: 2026-11-22
 - Offline end-to-end run with clearly synthetic, temporary fixtures: passed. It verified source immutability, four source records, period-aware accepted/rejected counts, duplicate rejection, `[0,1]` validation, full timestamps, stop groups, EDA sections, SQLite `integrity_check = ok`, and no foreign-key violations.
 - `git diff --check`: passed.
 - Stage 1 checkpoint: 10 tests passed with deprecation warnings treated as errors.
-- Stage 2 full suite: 16 tests passed with deprecation warnings treated as errors.
+- Stage 2 checkpoint: 16 tests passed with deprecation warnings treated as errors.
+- Stage 3 full suite: 26 tests passed with deprecation warnings treated as errors.
 - Downloader idempotency: first run downloaded and verified four files; second run skipped four already-valid files.
 - Real pipeline: 105 accepted OEE shifts, 1,175 accepted downtime events, zero rejected business records, and zero duplicate business records.
 - Source padding: 2,485 completely blank rows identified and ignored while preserving raw files.
@@ -55,6 +71,10 @@ Last updated: 2026-11-22
 - Stage 2 real reports were regenerated from SQLite and compared with direct SQL/Pandas recomputations.
 - Generated six Plotly HTML files using actual database values; each is small and uses the Plotly CDN runtime.
 - Stage 2 CLI completed successfully with one JSON summary, one Markdown report, nine CSV tables, and six plots.
+- Official Agents SDK 0.25.0 was verified locally.
+- Mocked SDK execution performed function calls, multi-turn orchestration, structured-output parsing, hooks, and tool attribution without an API request.
+- `OPENAI_API_KEY` was absent; no live or paid API request was made.
+- CLI missing-key behavior was verified to fail before model execution with setup guidance.
 
 ## Stage 2 observed findings
 
@@ -84,11 +104,16 @@ These are descriptive, observational differences. They do not demonstrate a caus
 - Event frequency lacks a complete common time-at-risk denominator; OEE shifts provide the available normalization exposure.
 - Quantity comparisons are not adjusted for product mix.
 - Descriptive before/after results do not control for calendar effects, operating conditions, or other confounders.
+- Live model quality, latency, model access, and token cost remain unverified because a paid call was not authorized.
+- Offline tests use deterministic mocked model responses; they validate orchestration and tools, not live-model reasoning quality.
+- The causal-claim validator targets explicit affirmative wording and complements, rather than replaces, strong agent instructions.
+- Agent conversations are independent unless the caller manages question history externally; no persistent conversation store is implemented.
 
-## Remaining before Stage 3
+## Remaining before Stage 4
 
-1. Treat the deterministic Stage 2 functions as the sole analytical calculation layer for future agent tools.
-2. Preserve read-only database access, metric definitions, and source caveats when exposing analytics to an agent.
-3. Add Agentic AI only after explicit user instruction.
+1. Run the guarded live smoke test only after the user explicitly approves a paid request and configures a valid key.
+2. Evaluate live answers against `evals/stage3_scenarios.json` before production use.
+3. Preserve the deterministic analytics tools as the evidence layer for future ML integration.
+4. Add anomaly detection only after explicit Stage 4 instruction.
 
-Stage 2 is complete. Stage 3 has not started and requires explicit user instruction.
+Stage 3 is complete offline. Stage 4 has not started and requires explicit user instruction.
